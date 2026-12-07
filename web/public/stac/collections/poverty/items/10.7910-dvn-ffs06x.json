@@ -1,0 +1,1610 @@
+{
+  "type": "Feature",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/scientific/v1.0.0/schema.json"
+  ],
+  "id": "10.7910-dvn-ffs06x",
+  "collection": "poverty",
+  "geometry": null,
+  "properties": {
+    "title": "City Segments Layer v2",
+    "description": "The City Segments Layer v2 is a geospatial dataset providing standardized neighborhood-scale spatial units and indicators of morphological (built environment) deprivation for 5,218 urban centers across 107 low- and middle-income countries. City segments are bounded by navigable roads, waterways, and urban center boundaries with a minimum estimated population of 400 people, producing spatial units approximately the scale census enumeration area and suitable for neighborhood-level analysis. The dataset is derived entirely from openly available geospatial data sources, including the Global Human Settlement Layer Urban Centre Database (GHS-UCDB), OpenStreetMap (OSM) road and water features, Global Human Settlement Layer population estimates, and Overture Maps building footprints. The dataset includes two complementary measures of morphological informality derived from population estimates, building morphology, and road connectivity. A Relative Morphological Informality indicator identifies city segments exhibiting characteristics associated with informal urban development relative to local urban conditions. An Absolute Morphological Informality indicator applies a machine-learning model trained on the IDEABench reference dataset of locally validated deprived urban areas to generate globally comparable classifications and probability scores. The City Segments Layer v2 is intended to support urban planning, development programming, policy analysis, research, and monitoring applications of compounding social-environmental risks across diverse urban contexts.",
+    "license": "CC0 1.0",
+    "keywords": [
+      "Earth and Environmental Sciences",
+      "Social Sciences",
+      "Deprived area",
+      "Informal settlement",
+      "Slum",
+      "Morphological informality",
+      "Poverty",
+      "latest"
+    ],
+    "providers": [
+      {
+        "name": "Harvard Dataverse",
+        "roles": [
+          "host"
+        ]
+      }
+    ],
+    "sci:doi": "10.7910/dvn/ffs06x",
+    "sci:citation": "Thomson-Browne, Dana; Blei, Alejandro, 2026, \"City Segments Layer v2\", https://doi.org/10.7910/DVN/FFS06X, Harvard Dataverse, V1",
+    "version": "1",
+    "ciesin:resource_type": "Data",
+    "ciesin:category": "Poverty",
+    "ciesin:is_latest_version": true,
+    "ciesin:version_status": "current",
+    "ciesin:dois": [
+      "10.7910/dvn/ffs06x"
+    ],
+    "ciesin:authors": [
+      "Thomson-Browne, Dana",
+      "Blei, Alejandro"
+    ],
+    "ciesin:publishers": [
+      "Center for Integrated Earth System Information"
+    ],
+    "ciesin:publication_date": "2026-07-22T00:00:00Z",
+    "ciesin:additional_resources": [
+      "https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi%3A10.7910%2Fdvn%2Fffs06x",
+      "https://dataverse.harvard.edu/file.xhtml?fileId=14052173",
+      "https://dataverse.harvard.edu/file.xhtml?fileId=14052186",
+      "https://dataverse.harvard.edu/file.xhtml?fileId=14052199",
+      "https://dataverse.harvard.edu/file.xhtml?fileId=14052218",
+      "https://dataverse.harvard.edu/file.xhtml?fileId=14052183",
+      "https://dataverse.harvard.edu/file.xhtml?fileId=14052192",
+      "https://dataverse.harvard.edu/file.xhtml?fileId=14052197",
+      "https://dataverse.harvard.edu/file.xhtml?fileId=14052179",
+      "https://dataverse.harvard.edu/file.xhtml?fileId=14052161",
+      "https://dataverse.harvard.edu/file.xhtml?fileId=14052159",
+      "https://dataverse.harvard.edu/file.xhtml?fileId=14052213",
+      "https://dataverse.harvard.edu/file.xhtml?fileId=14052149",
+      "https://dataverse.harvard.edu/file.xhtml?fileId=14052229",
+      "https://dataverse.harvard.edu/file.xhtml?fileId=14052141",
+      "https://dataverse.harvard.edu/file.xhtml?fileId=14052245",
+      "https://dataverse.harvard.edu/file.xhtml?fileId=14052165",
+      "https://dataverse.harvard.edu/file.xhtml?fileId=14052208",
+      "https://dataverse.harvard.edu/file.xhtml?fileId=14052216",
+      "https://dataverse.harvard.edu/file.xhtml?fileId=14052246",
+      "https://dataverse.harvard.edu/file.xhtml?fileId=14052144",
+      "https://dataverse.harvard.edu/file.xhtml?fileId=14052212",
+      "https://dataverse.harvard.edu/file.xhtml?fileId=14052215",
+      "https://dataverse.harvard.edu/file.xhtml?fileId=14052180",
+      "https://dataverse.harvard.edu/file.xhtml?fileId=14052176",
+      "https://dataverse.harvard.edu/file.xhtml?fileId=14052148",
+      "https://dataverse.harvard.edu/file.xhtml?fileId=14052240",
+      "https://dataverse.harvard.edu/file.xhtml?fileId=14052217",
+      "https://dataverse.harvard.edu/file.xhtml?fileId=14052241",
+      "https://dataverse.harvard.edu/file.xhtml?fileId=14052234",
+      "https://dataverse.harvard.edu/file.xhtml?fileId=14052151",
+      "https://dataverse.harvard.edu/file.xhtml?fileId=14052242",
+      "https://dataverse.harvard.edu/file.xhtml?fileId=14052231",
+      "https://dataverse.harvard.edu/file.xhtml?fileId=14052230",
+      "https://dataverse.harvard.edu/file.xhtml?fileId=14052143",
+      "https://dataverse.harvard.edu/file.xhtml?fileId=14052204",
+      "https://dataverse.harvard.edu/file.xhtml?fileId=14052152",
+      "https://dataverse.harvard.edu/file.xhtml?fileId=14052150",
+      "https://dataverse.harvard.edu/file.xhtml?fileId=14052164",
+      "https://dataverse.harvard.edu/file.xhtml?fileId=14052232",
+      "https://dataverse.harvard.edu/file.xhtml?fileId=14052221",
+      "https://dataverse.harvard.edu/file.xhtml?fileId=14052214",
+      "https://dataverse.harvard.edu/file.xhtml?fileId=14052166",
+      "https://dataverse.harvard.edu/file.xhtml?fileId=14052198",
+      "https://dataverse.harvard.edu/file.xhtml?fileId=14052190",
+      "https://dataverse.harvard.edu/file.xhtml?fileId=14052194",
+      "https://dataverse.harvard.edu/file.xhtml?fileId=14052222",
+      "https://dataverse.harvard.edu/file.xhtml?fileId=14052181",
+      "https://dataverse.harvard.edu/file.xhtml?fileId=14052225",
+      "https://dataverse.harvard.edu/file.xhtml?fileId=14052163",
+      "https://dataverse.harvard.edu/file.xhtml?fileId=14052175",
+      "https://dataverse.harvard.edu/file.xhtml?fileId=14052207",
+      "https://dataverse.harvard.edu/file.xhtml?fileId=14052211",
+      "https://dataverse.harvard.edu/file.xhtml?fileId=14052162",
+      "https://dataverse.harvard.edu/file.xhtml?fileId=14052189",
+      "https://dataverse.harvard.edu/file.xhtml?fileId=14052196",
+      "https://dataverse.harvard.edu/file.xhtml?fileId=14052233",
+      "https://dataverse.harvard.edu/file.xhtml?fileId=14052193",
+      "https://dataverse.harvard.edu/file.xhtml?fileId=14052157",
+      "https://dataverse.harvard.edu/file.xhtml?fileId=14052206",
+      "https://dataverse.harvard.edu/file.xhtml?fileId=14052227",
+      "https://dataverse.harvard.edu/file.xhtml?fileId=14052201",
+      "https://dataverse.harvard.edu/file.xhtml?fileId=14052195",
+      "https://dataverse.harvard.edu/file.xhtml?fileId=14052223",
+      "https://dataverse.harvard.edu/file.xhtml?fileId=14052156",
+      "https://dataverse.harvard.edu/file.xhtml?fileId=14052172",
+      "https://dataverse.harvard.edu/file.xhtml?fileId=14052178",
+      "https://dataverse.harvard.edu/file.xhtml?fileId=14052170",
+      "https://dataverse.harvard.edu/file.xhtml?fileId=14052200",
+      "https://dataverse.harvard.edu/file.xhtml?fileId=14052167",
+      "https://dataverse.harvard.edu/file.xhtml?fileId=14052238",
+      "https://dataverse.harvard.edu/file.xhtml?fileId=14052171",
+      "https://dataverse.harvard.edu/file.xhtml?fileId=14052160",
+      "https://dataverse.harvard.edu/file.xhtml?fileId=14052154",
+      "https://dataverse.harvard.edu/file.xhtml?fileId=14052236",
+      "https://dataverse.harvard.edu/file.xhtml?fileId=14052158",
+      "https://dataverse.harvard.edu/file.xhtml?fileId=14052248",
+      "https://dataverse.harvard.edu/file.xhtml?fileId=14052219",
+      "https://dataverse.harvard.edu/file.xhtml?fileId=14052209",
+      "https://dataverse.harvard.edu/file.xhtml?fileId=14052142",
+      "https://dataverse.harvard.edu/file.xhtml?fileId=14052243",
+      "https://dataverse.harvard.edu/file.xhtml?fileId=14052226",
+      "https://dataverse.harvard.edu/file.xhtml?fileId=14052202",
+      "https://dataverse.harvard.edu/file.xhtml?fileId=14052187",
+      "https://dataverse.harvard.edu/file.xhtml?fileId=14052205",
+      "https://dataverse.harvard.edu/file.xhtml?fileId=14052145",
+      "https://dataverse.harvard.edu/file.xhtml?fileId=14052168",
+      "https://dataverse.harvard.edu/file.xhtml?fileId=14052169",
+      "https://dataverse.harvard.edu/file.xhtml?fileId=14052244",
+      "https://dataverse.harvard.edu/file.xhtml?fileId=14052203",
+      "https://dataverse.harvard.edu/file.xhtml?fileId=14052153",
+      "https://dataverse.harvard.edu/file.xhtml?fileId=14052235",
+      "https://dataverse.harvard.edu/file.xhtml?fileId=14052210",
+      "https://dataverse.harvard.edu/file.xhtml?fileId=14052182",
+      "https://dataverse.harvard.edu/file.xhtml?fileId=14052188",
+      "https://dataverse.harvard.edu/file.xhtml?fileId=14052237",
+      "https://dataverse.harvard.edu/file.xhtml?fileId=14052174",
+      "https://dataverse.harvard.edu/file.xhtml?fileId=14052191",
+      "https://dataverse.harvard.edu/file.xhtml?fileId=14052147",
+      "https://dataverse.harvard.edu/file.xhtml?fileId=14052177",
+      "https://dataverse.harvard.edu/file.xhtml?fileId=14052185",
+      "https://dataverse.harvard.edu/file.xhtml?fileId=14052247",
+      "https://dataverse.harvard.edu/file.xhtml?fileId=14052146",
+      "https://dataverse.harvard.edu/file.xhtml?fileId=14052220",
+      "https://dataverse.harvard.edu/file.xhtml?fileId=14052155",
+      "https://dataverse.harvard.edu/file.xhtml?fileId=14052228",
+      "https://dataverse.harvard.edu/file.xhtml?fileId=14052224",
+      "https://dataverse.harvard.edu/file.xhtml?fileId=14052239",
+      "https://dataverse.harvard.edu/file.xhtml?fileId=14052184"
+    ],
+    "ciesin:metadata_sources": [
+      "Harvard Dataverse"
+    ],
+    "ciesin:temporal_start": null,
+    "ciesin:temporal_end": null,
+    "datetime": "2026-07-22T00:00:00Z",
+    "ciesin:stac_datetime_basis": "publication_date"
+  },
+  "links": [
+    {
+      "rel": "self",
+      "href": "./10.7910-dvn-ffs06x.json",
+      "type": "application/geo+json"
+    },
+    {
+      "rel": "root",
+      "href": "../../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "collection",
+      "href": "../collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "cite-as",
+      "href": "https://doi.org/10.7910/dvn/ffs06x",
+      "type": "text/html"
+    }
+  ],
+  "assets": {
+    "ffs06x": {
+      "href": "https://doi.org/10.7910/dvn/ffs06x",
+      "type": "text/html",
+      "title": "City Segments Layer v2 — Harvard Dataverse DOI",
+      "roles": [
+        "metadata"
+      ],
+      "ciesin:source": "Harvard Dataverse DOI",
+      "ciesin:asset_subtype": "Metadata",
+      "ciesin:source_identifier": "10.7910/dvn/ffs06x",
+      "ciesin:asset_match_basis": "inventory column stac_harvard_doi"
+    },
+    "afghanistan_citysegments_v2.gpkg": {
+      "href": "https://dataverse.harvard.edu/file.xhtml?fileId=14052173",
+      "type": "application/octet-stream",
+      "title": "afghanistan_citySegments_v2.gpkg",
+      "roles": [
+        "data"
+      ],
+      "file:size": 11132928,
+      "ciesin:source": "Harvard Dataverse file",
+      "ciesin:asset_subtype": "Data",
+      "ciesin:source_identifier": "14052173",
+      "ciesin:asset_match_basis": "exact DOI lookup"
+    },
+    "algeria_citysegments_v2.gpkg": {
+      "href": "https://dataverse.harvard.edu/file.xhtml?fileId=14052186",
+      "type": "application/octet-stream",
+      "title": "algeria_citySegments_v2.gpkg",
+      "roles": [
+        "data"
+      ],
+      "file:size": 27844608,
+      "ciesin:source": "Harvard Dataverse file",
+      "ciesin:asset_subtype": "Data",
+      "ciesin:source_identifier": "14052186",
+      "ciesin:asset_match_basis": "exact DOI lookup"
+    },
+    "angola_citysegments_v2.gpkg": {
+      "href": "https://dataverse.harvard.edu/file.xhtml?fileId=14052199",
+      "type": "application/octet-stream",
+      "title": "angola_citySegments_v2.gpkg",
+      "roles": [
+        "data"
+      ],
+      "file:size": 24387584,
+      "ciesin:source": "Harvard Dataverse file",
+      "ciesin:asset_subtype": "Data",
+      "ciesin:source_identifier": "14052199",
+      "ciesin:asset_match_basis": "exact DOI lookup"
+    },
+    "argentina_citysegments_v2.gpkg": {
+      "href": "https://dataverse.harvard.edu/file.xhtml?fileId=14052218",
+      "type": "application/octet-stream",
+      "title": "argentina_citySegments_v2.gpkg",
+      "roles": [
+        "data"
+      ],
+      "file:size": 53399552,
+      "ciesin:source": "Harvard Dataverse file",
+      "ciesin:asset_subtype": "Data",
+      "ciesin:source_identifier": "14052218",
+      "ciesin:asset_match_basis": "exact DOI lookup"
+    },
+    "bangladesh_citysegments_v2.gpkg": {
+      "href": "https://dataverse.harvard.edu/file.xhtml?fileId=14052183",
+      "type": "application/octet-stream",
+      "title": "bangladesh_citySegments_v2.gpkg",
+      "roles": [
+        "data"
+      ],
+      "file:size": 70901760,
+      "ciesin:source": "Harvard Dataverse file",
+      "ciesin:asset_subtype": "Data",
+      "ciesin:source_identifier": "14052183",
+      "ciesin:asset_match_basis": "exact DOI lookup"
+    },
+    "belize_citysegments_v2.gpkg": {
+      "href": "https://dataverse.harvard.edu/file.xhtml?fileId=14052192",
+      "type": "application/octet-stream",
+      "title": "belize_citySegments_v2.gpkg",
+      "roles": [
+        "data"
+      ],
+      "file:size": 233472,
+      "ciesin:source": "Harvard Dataverse file",
+      "ciesin:asset_subtype": "Data",
+      "ciesin:source_identifier": "14052192",
+      "ciesin:asset_match_basis": "exact DOI lookup"
+    },
+    "benin_citysegments_v2.gpkg": {
+      "href": "https://dataverse.harvard.edu/file.xhtml?fileId=14052197",
+      "type": "application/octet-stream",
+      "title": "benin_citySegments_v2.gpkg",
+      "roles": [
+        "data"
+      ],
+      "file:size": 7335936,
+      "ciesin:source": "Harvard Dataverse file",
+      "ciesin:asset_subtype": "Data",
+      "ciesin:source_identifier": "14052197",
+      "ciesin:asset_match_basis": "exact DOI lookup"
+    },
+    "bolivia_citysegments_v2.gpkg": {
+      "href": "https://dataverse.harvard.edu/file.xhtml?fileId=14052179",
+      "type": "application/octet-stream",
+      "title": "bolivia_citySegments_v2.gpkg",
+      "roles": [
+        "data"
+      ],
+      "file:size": 11661312,
+      "ciesin:source": "Harvard Dataverse file",
+      "ciesin:asset_subtype": "Data",
+      "ciesin:source_identifier": "14052179",
+      "ciesin:asset_match_basis": "exact DOI lookup"
+    },
+    "botswana_citysegments_v2.gpkg": {
+      "href": "https://dataverse.harvard.edu/file.xhtml?fileId=14052161",
+      "type": "application/octet-stream",
+      "title": "botswana_citySegments_v2.gpkg",
+      "roles": [
+        "data"
+      ],
+      "file:size": 1523712,
+      "ciesin:source": "Harvard Dataverse file",
+      "ciesin:asset_subtype": "Data",
+      "ciesin:source_identifier": "14052161",
+      "ciesin:asset_match_basis": "exact DOI lookup"
+    },
+    "brazil_citysegments_v2.gpkg": {
+      "href": "https://dataverse.harvard.edu/file.xhtml?fileId=14052159",
+      "type": "application/octet-stream",
+      "title": "brazil_citySegments_v2.gpkg",
+      "roles": [
+        "data"
+      ],
+      "file:size": 229294080,
+      "ciesin:source": "Harvard Dataverse file",
+      "ciesin:asset_subtype": "Data",
+      "ciesin:source_identifier": "14052159",
+      "ciesin:asset_match_basis": "exact DOI lookup"
+    },
+    "burkina_faso_citysegments_v2.gpkg": {
+      "href": "https://dataverse.harvard.edu/file.xhtml?fileId=14052213",
+      "type": "application/octet-stream",
+      "title": "burkina_faso_citySegments_v2.gpkg",
+      "roles": [
+        "data"
+      ],
+      "file:size": 8581120,
+      "ciesin:source": "Harvard Dataverse file",
+      "ciesin:asset_subtype": "Data",
+      "ciesin:source_identifier": "14052213",
+      "ciesin:asset_match_basis": "exact DOI lookup"
+    },
+    "burundi_citysegments_v2.gpkg": {
+      "href": "https://dataverse.harvard.edu/file.xhtml?fileId=14052149",
+      "type": "application/octet-stream",
+      "title": "burundi_citySegments_v2.gpkg",
+      "roles": [
+        "data"
+      ],
+      "file:size": 2093056,
+      "ciesin:source": "Harvard Dataverse file",
+      "ciesin:asset_subtype": "Data",
+      "ciesin:source_identifier": "14052149",
+      "ciesin:asset_match_basis": "exact DOI lookup"
+    },
+    "cambodia_citysegments_v2.gpkg": {
+      "href": "https://dataverse.harvard.edu/file.xhtml?fileId=14052229",
+      "type": "application/octet-stream",
+      "title": "cambodia_citySegments_v2.gpkg",
+      "roles": [
+        "data"
+      ],
+      "file:size": 4775936,
+      "ciesin:source": "Harvard Dataverse file",
+      "ciesin:asset_subtype": "Data",
+      "ciesin:source_identifier": "14052229",
+      "ciesin:asset_match_basis": "exact DOI lookup"
+    },
+    "cameroon_citysegments_v2.gpkg": {
+      "href": "https://dataverse.harvard.edu/file.xhtml?fileId=14052141",
+      "type": "application/octet-stream",
+      "title": "cameroon_citySegments_v2.gpkg",
+      "roles": [
+        "data"
+      ],
+      "file:size": 19685376,
+      "ciesin:source": "Harvard Dataverse file",
+      "ciesin:asset_subtype": "Data",
+      "ciesin:source_identifier": "14052141",
+      "ciesin:asset_match_basis": "exact DOI lookup"
+    },
+    "central_african_republic_citysegments_v2.gpkg": {
+      "href": "https://dataverse.harvard.edu/file.xhtml?fileId=14052245",
+      "type": "application/octet-stream",
+      "title": "central_african_republic_citySegments_v2.gpkg",
+      "roles": [
+        "data"
+      ],
+      "file:size": 1830912,
+      "ciesin:source": "Harvard Dataverse file",
+      "ciesin:asset_subtype": "Data",
+      "ciesin:source_identifier": "14052245",
+      "ciesin:asset_match_basis": "exact DOI lookup"
+    },
+    "chad_citysegments_v2.gpkg": {
+      "href": "https://dataverse.harvard.edu/file.xhtml?fileId=14052165",
+      "type": "application/octet-stream",
+      "title": "chad_citySegments_v2.gpkg",
+      "roles": [
+        "data"
+      ],
+      "file:size": 4894720,
+      "ciesin:source": "Harvard Dataverse file",
+      "ciesin:asset_subtype": "Data",
+      "ciesin:source_identifier": "14052165",
+      "ciesin:asset_match_basis": "exact DOI lookup"
+    },
+    "dataset-documentation-city-segments-layer-v2": {
+      "href": "https://dataverse.harvard.edu/file.xhtml?fileId=14052208",
+      "type": "application/pdf",
+      "title": "Dataset documentation — City Segments Layer v2",
+      "roles": [
+        "data"
+      ],
+      "file:size": 2710062,
+      "ciesin:source": "Harvard Dataverse file",
+      "ciesin:asset_subtype": "Metadata",
+      "ciesin:source_identifier": "14052208",
+      "ciesin:asset_match_basis": "exact DOI lookup"
+    },
+    "colombia_citysegments_v2.gpkg": {
+      "href": "https://dataverse.harvard.edu/file.xhtml?fileId=14052216",
+      "type": "application/octet-stream",
+      "title": "colombia_citySegments_v2.gpkg",
+      "roles": [
+        "data"
+      ],
+      "file:size": 42594304,
+      "ciesin:source": "Harvard Dataverse file",
+      "ciesin:asset_subtype": "Data",
+      "ciesin:source_identifier": "14052216",
+      "ciesin:asset_match_basis": "exact DOI lookup"
+    },
+    "comoros_citysegments_v2.gpkg": {
+      "href": "https://dataverse.harvard.edu/file.xhtml?fileId=14052246",
+      "type": "application/octet-stream",
+      "title": "comoros_citySegments_v2.gpkg",
+      "roles": [
+        "data"
+      ],
+      "file:size": 417792,
+      "ciesin:source": "Harvard Dataverse file",
+      "ciesin:asset_subtype": "Data",
+      "ciesin:source_identifier": "14052246",
+      "ciesin:asset_match_basis": "exact DOI lookup"
+    },
+    "costa_rica_citysegments_v2.gpkg": {
+      "href": "https://dataverse.harvard.edu/file.xhtml?fileId=14052144",
+      "type": "application/octet-stream",
+      "title": "costa_rica_citySegments_v2.gpkg",
+      "roles": [
+        "data"
+      ],
+      "file:size": 8699904,
+      "ciesin:source": "Harvard Dataverse file",
+      "ciesin:asset_subtype": "Data",
+      "ciesin:source_identifier": "14052144",
+      "ciesin:asset_match_basis": "exact DOI lookup"
+    },
+    "cote_d_ivoire_citysegments_v2.gpkg": {
+      "href": "https://dataverse.harvard.edu/file.xhtml?fileId=14052212",
+      "type": "application/octet-stream",
+      "title": "cote_d_ivoire_citySegments_v2.gpkg",
+      "roles": [
+        "data"
+      ],
+      "file:size": 13643776,
+      "ciesin:source": "Harvard Dataverse file",
+      "ciesin:asset_subtype": "Data",
+      "ciesin:source_identifier": "14052212",
+      "ciesin:asset_match_basis": "exact DOI lookup"
+    },
+    "cuba_citysegments_v2.gpkg": {
+      "href": "https://dataverse.harvard.edu/file.xhtml?fileId=14052215",
+      "type": "application/octet-stream",
+      "title": "cuba_citySegments_v2.gpkg",
+      "roles": [
+        "data"
+      ],
+      "file:size": 7409664,
+      "ciesin:source": "Harvard Dataverse file",
+      "ciesin:asset_subtype": "Data",
+      "ciesin:source_identifier": "14052215",
+      "ciesin:asset_match_basis": "exact DOI lookup"
+    },
+    "democratic_republic_of_the_congo_citysegments_v2.gpkg": {
+      "href": "https://dataverse.harvard.edu/file.xhtml?fileId=14052180",
+      "type": "application/octet-stream",
+      "title": "democratic_republic_of_the_congo_citySegments_v2.gpkg",
+      "roles": [
+        "data"
+      ],
+      "file:size": 45608960,
+      "ciesin:source": "Harvard Dataverse file",
+      "ciesin:asset_subtype": "Data",
+      "ciesin:source_identifier": "14052180",
+      "ciesin:asset_match_basis": "exact DOI lookup"
+    },
+    "djibouti_citysegments_v2.gpkg": {
+      "href": "https://dataverse.harvard.edu/file.xhtml?fileId=14052176",
+      "type": "application/octet-stream",
+      "title": "djibouti_citySegments_v2.gpkg",
+      "roles": [
+        "data"
+      ],
+      "file:size": 528384,
+      "ciesin:source": "Harvard Dataverse file",
+      "ciesin:asset_subtype": "Data",
+      "ciesin:source_identifier": "14052176",
+      "ciesin:asset_match_basis": "exact DOI lookup"
+    },
+    "dominican_republic_citysegments_v2.gpkg": {
+      "href": "https://dataverse.harvard.edu/file.xhtml?fileId=14052148",
+      "type": "application/octet-stream",
+      "title": "dominican_republic_citySegments_v2.gpkg",
+      "roles": [
+        "data"
+      ],
+      "file:size": 11206656,
+      "ciesin:source": "Harvard Dataverse file",
+      "ciesin:asset_subtype": "Data",
+      "ciesin:source_identifier": "14052148",
+      "ciesin:asset_match_basis": "exact DOI lookup"
+    },
+    "ecuador_citysegments_v2.gpkg": {
+      "href": "https://dataverse.harvard.edu/file.xhtml?fileId=14052240",
+      "type": "application/octet-stream",
+      "title": "ecuador_citySegments_v2.gpkg",
+      "roles": [
+        "data"
+      ],
+      "file:size": 15241216,
+      "ciesin:source": "Harvard Dataverse file",
+      "ciesin:asset_subtype": "Data",
+      "ciesin:source_identifier": "14052240",
+      "ciesin:asset_match_basis": "exact DOI lookup"
+    },
+    "egypt_citysegments_v2.gpkg": {
+      "href": "https://dataverse.harvard.edu/file.xhtml?fileId=14052217",
+      "type": "application/octet-stream",
+      "title": "egypt_citySegments_v2.gpkg",
+      "roles": [
+        "data"
+      ],
+      "file:size": 109207552,
+      "ciesin:source": "Harvard Dataverse file",
+      "ciesin:asset_subtype": "Data",
+      "ciesin:source_identifier": "14052217",
+      "ciesin:asset_match_basis": "exact DOI lookup"
+    },
+    "el_salvador_citysegments_v2.gpkg": {
+      "href": "https://dataverse.harvard.edu/file.xhtml?fileId=14052241",
+      "type": "application/octet-stream",
+      "title": "el_salvador_citySegments_v2.gpkg",
+      "roles": [
+        "data"
+      ],
+      "file:size": 4792320,
+      "ciesin:source": "Harvard Dataverse file",
+      "ciesin:asset_subtype": "Data",
+      "ciesin:source_identifier": "14052241",
+      "ciesin:asset_match_basis": "exact DOI lookup"
+    },
+    "equatorial_guinea_citysegments_v2.gpkg": {
+      "href": "https://dataverse.harvard.edu/file.xhtml?fileId=14052234",
+      "type": "application/octet-stream",
+      "title": "equatorial_guinea_citySegments_v2.gpkg",
+      "roles": [
+        "data"
+      ],
+      "file:size": 970752,
+      "ciesin:source": "Harvard Dataverse file",
+      "ciesin:asset_subtype": "Data",
+      "ciesin:source_identifier": "14052234",
+      "ciesin:asset_match_basis": "exact DOI lookup"
+    },
+    "eritrea_citysegments_v2.gpkg": {
+      "href": "https://dataverse.harvard.edu/file.xhtml?fileId=14052151",
+      "type": "application/octet-stream",
+      "title": "eritrea_citySegments_v2.gpkg",
+      "roles": [
+        "data"
+      ],
+      "file:size": 573440,
+      "ciesin:source": "Harvard Dataverse file",
+      "ciesin:asset_subtype": "Data",
+      "ciesin:source_identifier": "14052151",
+      "ciesin:asset_match_basis": "exact DOI lookup"
+    },
+    "ethiopia_citysegments_v2.gpkg": {
+      "href": "https://dataverse.harvard.edu/file.xhtml?fileId=14052242",
+      "type": "application/octet-stream",
+      "title": "ethiopia_citySegments_v2.gpkg",
+      "roles": [
+        "data"
+      ],
+      "file:size": 19021824,
+      "ciesin:source": "Harvard Dataverse file",
+      "ciesin:asset_subtype": "Data",
+      "ciesin:source_identifier": "14052242",
+      "ciesin:asset_match_basis": "exact DOI lookup"
+    },
+    "fiji_citysegments_v2.gpkg": {
+      "href": "https://dataverse.harvard.edu/file.xhtml?fileId=14052231",
+      "type": "application/octet-stream",
+      "title": "fiji_citySegments_v2.gpkg",
+      "roles": [
+        "data"
+      ],
+      "file:size": 311296,
+      "ciesin:source": "Harvard Dataverse file",
+      "ciesin:asset_subtype": "Data",
+      "ciesin:source_identifier": "14052231",
+      "ciesin:asset_match_basis": "exact DOI lookup"
+    },
+    "gabon_citysegments_v2.gpkg": {
+      "href": "https://dataverse.harvard.edu/file.xhtml?fileId=14052230",
+      "type": "application/octet-stream",
+      "title": "gabon_citySegments_v2.gpkg",
+      "roles": [
+        "data"
+      ],
+      "file:size": 1101824,
+      "ciesin:source": "Harvard Dataverse file",
+      "ciesin:asset_subtype": "Data",
+      "ciesin:source_identifier": "14052230",
+      "ciesin:asset_match_basis": "exact DOI lookup"
+    },
+    "gambia_citysegments_v2.gpkg": {
+      "href": "https://dataverse.harvard.edu/file.xhtml?fileId=14052143",
+      "type": "application/octet-stream",
+      "title": "gambia_citySegments_v2.gpkg",
+      "roles": [
+        "data"
+      ],
+      "file:size": 2129920,
+      "ciesin:source": "Harvard Dataverse file",
+      "ciesin:asset_subtype": "Data",
+      "ciesin:source_identifier": "14052143",
+      "ciesin:asset_match_basis": "exact DOI lookup"
+    },
+    "ghana_citysegments_v2.gpkg": {
+      "href": "https://dataverse.harvard.edu/file.xhtml?fileId=14052204",
+      "type": "application/octet-stream",
+      "title": "ghana_citySegments_v2.gpkg",
+      "roles": [
+        "data"
+      ],
+      "file:size": 24547328,
+      "ciesin:source": "Harvard Dataverse file",
+      "ciesin:asset_subtype": "Data",
+      "ciesin:source_identifier": "14052204",
+      "ciesin:asset_match_basis": "exact DOI lookup"
+    },
+    "guatemala_citysegments_v2.gpkg": {
+      "href": "https://dataverse.harvard.edu/file.xhtml?fileId=14052152",
+      "type": "application/octet-stream",
+      "title": "guatemala_citySegments_v2.gpkg",
+      "roles": [
+        "data"
+      ],
+      "file:size": 7954432,
+      "ciesin:source": "Harvard Dataverse file",
+      "ciesin:asset_subtype": "Data",
+      "ciesin:source_identifier": "14052152",
+      "ciesin:asset_match_basis": "exact DOI lookup"
+    },
+    "guinea_bissau_citysegments_v2.gpkg": {
+      "href": "https://dataverse.harvard.edu/file.xhtml?fileId=14052150",
+      "type": "application/octet-stream",
+      "title": "guinea_bissau_citySegments_v2.gpkg",
+      "roles": [
+        "data"
+      ],
+      "file:size": 1097728,
+      "ciesin:source": "Harvard Dataverse file",
+      "ciesin:asset_subtype": "Data",
+      "ciesin:source_identifier": "14052150",
+      "ciesin:asset_match_basis": "exact DOI lookup"
+    },
+    "guinea_citysegments_v2.gpkg": {
+      "href": "https://dataverse.harvard.edu/file.xhtml?fileId=14052164",
+      "type": "application/octet-stream",
+      "title": "guinea_citySegments_v2.gpkg",
+      "roles": [
+        "data"
+      ],
+      "file:size": 6410240,
+      "ciesin:source": "Harvard Dataverse file",
+      "ciesin:asset_subtype": "Data",
+      "ciesin:source_identifier": "14052164",
+      "ciesin:asset_match_basis": "exact DOI lookup"
+    },
+    "haiti_citysegments_v2.gpkg": {
+      "href": "https://dataverse.harvard.edu/file.xhtml?fileId=14052232",
+      "type": "application/octet-stream",
+      "title": "haiti_citySegments_v2.gpkg",
+      "roles": [
+        "data"
+      ],
+      "file:size": 5652480,
+      "ciesin:source": "Harvard Dataverse file",
+      "ciesin:asset_subtype": "Data",
+      "ciesin:source_identifier": "14052232",
+      "ciesin:asset_match_basis": "exact DOI lookup"
+    },
+    "honduras_citysegments_v2.gpkg": {
+      "href": "https://dataverse.harvard.edu/file.xhtml?fileId=14052221",
+      "type": "application/octet-stream",
+      "title": "honduras_citySegments_v2.gpkg",
+      "roles": [
+        "data"
+      ],
+      "file:size": 6332416,
+      "ciesin:source": "Harvard Dataverse file",
+      "ciesin:asset_subtype": "Data",
+      "ciesin:source_identifier": "14052221",
+      "ciesin:asset_match_basis": "exact DOI lookup"
+    },
+    "india_citysegments_v2.gpkg": {
+      "href": "https://dataverse.harvard.edu/file.xhtml?fileId=14052214",
+      "type": "application/octet-stream",
+      "title": "india_citySegments_v2.gpkg",
+      "roles": [
+        "data"
+      ],
+      "file:size": 443518976,
+      "ciesin:source": "Harvard Dataverse file",
+      "ciesin:asset_subtype": "Data",
+      "ciesin:source_identifier": "14052214",
+      "ciesin:asset_match_basis": "exact DOI lookup"
+    },
+    "indonesia_citysegments_v2.gpkg": {
+      "href": "https://dataverse.harvard.edu/file.xhtml?fileId=14052166",
+      "type": "application/octet-stream",
+      "title": "indonesia_citySegments_v2.gpkg",
+      "roles": [
+        "data"
+      ],
+      "file:size": 320614400,
+      "ciesin:source": "Harvard Dataverse file",
+      "ciesin:asset_subtype": "Data",
+      "ciesin:source_identifier": "14052166",
+      "ciesin:asset_match_basis": "exact DOI lookup"
+    },
+    "iran_citysegments_v2.gpkg": {
+      "href": "https://dataverse.harvard.edu/file.xhtml?fileId=14052198",
+      "type": "application/octet-stream",
+      "title": "iran_citySegments_v2.gpkg",
+      "roles": [
+        "data"
+      ],
+      "file:size": 65503232,
+      "ciesin:source": "Harvard Dataverse file",
+      "ciesin:asset_subtype": "Data",
+      "ciesin:source_identifier": "14052198",
+      "ciesin:asset_match_basis": "exact DOI lookup"
+    },
+    "iraq_citysegments_v2.gpkg": {
+      "href": "https://dataverse.harvard.edu/file.xhtml?fileId=14052190",
+      "type": "application/octet-stream",
+      "title": "iraq_citySegments_v2.gpkg",
+      "roles": [
+        "data"
+      ],
+      "file:size": 37294080,
+      "ciesin:source": "Harvard Dataverse file",
+      "ciesin:asset_subtype": "Data",
+      "ciesin:source_identifier": "14052190",
+      "ciesin:asset_match_basis": "exact DOI lookup"
+    },
+    "jamaica_citysegments_v2.gpkg": {
+      "href": "https://dataverse.harvard.edu/file.xhtml?fileId=14052194",
+      "type": "application/octet-stream",
+      "title": "jamaica_citySegments_v2.gpkg",
+      "roles": [
+        "data"
+      ],
+      "file:size": 2588672,
+      "ciesin:source": "Harvard Dataverse file",
+      "ciesin:asset_subtype": "Data",
+      "ciesin:source_identifier": "14052194",
+      "ciesin:asset_match_basis": "exact DOI lookup"
+    },
+    "jordan_citysegments_v2.gpkg": {
+      "href": "https://dataverse.harvard.edu/file.xhtml?fileId=14052222",
+      "type": "application/octet-stream",
+      "title": "jordan_citySegments_v2.gpkg",
+      "roles": [
+        "data"
+      ],
+      "file:size": 12185600,
+      "ciesin:source": "Harvard Dataverse file",
+      "ciesin:asset_subtype": "Data",
+      "ciesin:source_identifier": "14052222",
+      "ciesin:asset_match_basis": "exact DOI lookup"
+    },
+    "kazakhstan_citysegments_v2.gpkg": {
+      "href": "https://dataverse.harvard.edu/file.xhtml?fileId=14052181",
+      "type": "application/octet-stream",
+      "title": "kazakhstan_citySegments_v2.gpkg",
+      "roles": [
+        "data"
+      ],
+      "file:size": 10842112,
+      "ciesin:source": "Harvard Dataverse file",
+      "ciesin:asset_subtype": "Data",
+      "ciesin:source_identifier": "14052181",
+      "ciesin:asset_match_basis": "exact DOI lookup"
+    },
+    "kenya_citysegments_v2.gpkg": {
+      "href": "https://dataverse.harvard.edu/file.xhtml?fileId=14052225",
+      "type": "application/octet-stream",
+      "title": "kenya_citySegments_v2.gpkg",
+      "roles": [
+        "data"
+      ],
+      "file:size": 12361728,
+      "ciesin:source": "Harvard Dataverse file",
+      "ciesin:asset_subtype": "Data",
+      "ciesin:source_identifier": "14052225",
+      "ciesin:asset_match_basis": "exact DOI lookup"
+    },
+    "kyrgyzstan_citysegments_v2.gpkg": {
+      "href": "https://dataverse.harvard.edu/file.xhtml?fileId=14052163",
+      "type": "application/octet-stream",
+      "title": "kyrgyzstan_citySegments_v2.gpkg",
+      "roles": [
+        "data"
+      ],
+      "file:size": 3080192,
+      "ciesin:source": "Harvard Dataverse file",
+      "ciesin:asset_subtype": "Data",
+      "ciesin:source_identifier": "14052163",
+      "ciesin:asset_match_basis": "exact DOI lookup"
+    },
+    "laos_citysegments_v2.gpkg": {
+      "href": "https://dataverse.harvard.edu/file.xhtml?fileId=14052175",
+      "type": "application/octet-stream",
+      "title": "laos_citySegments_v2.gpkg",
+      "roles": [
+        "data"
+      ],
+      "file:size": 1429504,
+      "ciesin:source": "Harvard Dataverse file",
+      "ciesin:asset_subtype": "Data",
+      "ciesin:source_identifier": "14052175",
+      "ciesin:asset_match_basis": "exact DOI lookup"
+    },
+    "lebanon_citysegments_v2.gpkg": {
+      "href": "https://dataverse.harvard.edu/file.xhtml?fileId=14052207",
+      "type": "application/octet-stream",
+      "title": "lebanon_citySegments_v2.gpkg",
+      "roles": [
+        "data"
+      ],
+      "file:size": 5492736,
+      "ciesin:source": "Harvard Dataverse file",
+      "ciesin:asset_subtype": "Data",
+      "ciesin:source_identifier": "14052207",
+      "ciesin:asset_match_basis": "exact DOI lookup"
+    },
+    "lesotho_citysegments_v2.gpkg": {
+      "href": "https://dataverse.harvard.edu/file.xhtml?fileId=14052211",
+      "type": "application/octet-stream",
+      "title": "lesotho_citySegments_v2.gpkg",
+      "roles": [
+        "data"
+      ],
+      "file:size": 864256,
+      "ciesin:source": "Harvard Dataverse file",
+      "ciesin:asset_subtype": "Data",
+      "ciesin:source_identifier": "14052211",
+      "ciesin:asset_match_basis": "exact DOI lookup"
+    },
+    "liberia_citysegments_v2.gpkg": {
+      "href": "https://dataverse.harvard.edu/file.xhtml?fileId=14052162",
+      "type": "application/octet-stream",
+      "title": "liberia_citySegments_v2.gpkg",
+      "roles": [
+        "data"
+      ],
+      "file:size": 3698688,
+      "ciesin:source": "Harvard Dataverse file",
+      "ciesin:asset_subtype": "Data",
+      "ciesin:source_identifier": "14052162",
+      "ciesin:asset_match_basis": "exact DOI lookup"
+    },
+    "libya_citysegments_v2.gpkg": {
+      "href": "https://dataverse.harvard.edu/file.xhtml?fileId=14052189",
+      "type": "application/octet-stream",
+      "title": "libya_citySegments_v2.gpkg",
+      "roles": [
+        "data"
+      ],
+      "file:size": 7819264,
+      "ciesin:source": "Harvard Dataverse file",
+      "ciesin:asset_subtype": "Data",
+      "ciesin:source_identifier": "14052189",
+      "ciesin:asset_match_basis": "exact DOI lookup"
+    },
+    "madagascar_citysegments_v2.gpkg": {
+      "href": "https://dataverse.harvard.edu/file.xhtml?fileId=14052196",
+      "type": "application/octet-stream",
+      "title": "madagascar_citySegments_v2.gpkg",
+      "roles": [
+        "data"
+      ],
+      "file:size": 2514944,
+      "ciesin:source": "Harvard Dataverse file",
+      "ciesin:asset_subtype": "Data",
+      "ciesin:source_identifier": "14052196",
+      "ciesin:asset_match_basis": "exact DOI lookup"
+    },
+    "malawi_citysegments_v2.gpkg": {
+      "href": "https://dataverse.harvard.edu/file.xhtml?fileId=14052233",
+      "type": "application/octet-stream",
+      "title": "malawi_citySegments_v2.gpkg",
+      "roles": [
+        "data"
+      ],
+      "file:size": 5238784,
+      "ciesin:source": "Harvard Dataverse file",
+      "ciesin:asset_subtype": "Data",
+      "ciesin:source_identifier": "14052233",
+      "ciesin:asset_match_basis": "exact DOI lookup"
+    },
+    "malaysia_citysegments_v2.gpkg": {
+      "href": "https://dataverse.harvard.edu/file.xhtml?fileId=14052193",
+      "type": "application/octet-stream",
+      "title": "malaysia_citySegments_v2.gpkg",
+      "roles": [
+        "data"
+      ],
+      "file:size": 38260736,
+      "ciesin:source": "Harvard Dataverse file",
+      "ciesin:asset_subtype": "Data",
+      "ciesin:source_identifier": "14052193",
+      "ciesin:asset_match_basis": "exact DOI lookup"
+    },
+    "maldives_citysegments_v2.gpkg": {
+      "href": "https://dataverse.harvard.edu/file.xhtml?fileId=14052157",
+      "type": "application/octet-stream",
+      "title": "maldives_citySegments_v2.gpkg",
+      "roles": [
+        "data"
+      ],
+      "file:size": 192512,
+      "ciesin:source": "Harvard Dataverse file",
+      "ciesin:asset_subtype": "Data",
+      "ciesin:source_identifier": "14052157",
+      "ciesin:asset_match_basis": "exact DOI lookup"
+    },
+    "mali_citysegments_v2.gpkg": {
+      "href": "https://dataverse.harvard.edu/file.xhtml?fileId=14052206",
+      "type": "application/octet-stream",
+      "title": "mali_citySegments_v2.gpkg",
+      "roles": [
+        "data"
+      ],
+      "file:size": 8167424,
+      "ciesin:source": "Harvard Dataverse file",
+      "ciesin:asset_subtype": "Data",
+      "ciesin:source_identifier": "14052206",
+      "ciesin:asset_match_basis": "exact DOI lookup"
+    },
+    "mauritania_citysegments_v2.gpkg": {
+      "href": "https://dataverse.harvard.edu/file.xhtml?fileId=14052227",
+      "type": "application/octet-stream",
+      "title": "mauritania_citySegments_v2.gpkg",
+      "roles": [
+        "data"
+      ],
+      "file:size": 2478080,
+      "ciesin:source": "Harvard Dataverse file",
+      "ciesin:asset_subtype": "Data",
+      "ciesin:source_identifier": "14052227",
+      "ciesin:asset_match_basis": "exact DOI lookup"
+    },
+    "mauritius_citysegments_v2.gpkg": {
+      "href": "https://dataverse.harvard.edu/file.xhtml?fileId=14052201",
+      "type": "application/octet-stream",
+      "title": "mauritius_citySegments_v2.gpkg",
+      "roles": [
+        "data"
+      ],
+      "file:size": 999424,
+      "ciesin:source": "Harvard Dataverse file",
+      "ciesin:asset_subtype": "Data",
+      "ciesin:source_identifier": "14052201",
+      "ciesin:asset_match_basis": "exact DOI lookup"
+    },
+    "mexico_citysegments_v2.gpkg": {
+      "href": "https://dataverse.harvard.edu/file.xhtml?fileId=14052195",
+      "type": "application/octet-stream",
+      "title": "mexico_citySegments_v2.gpkg",
+      "roles": [
+        "data"
+      ],
+      "file:size": 127766528,
+      "ciesin:source": "Harvard Dataverse file",
+      "ciesin:asset_subtype": "Data",
+      "ciesin:source_identifier": "14052195",
+      "ciesin:asset_match_basis": "exact DOI lookup"
+    },
+    "moldova_citysegments_v2.gpkg": {
+      "href": "https://dataverse.harvard.edu/file.xhtml?fileId=14052223",
+      "type": "application/octet-stream",
+      "title": "moldova_citySegments_v2.gpkg",
+      "roles": [
+        "data"
+      ],
+      "file:size": 1519616,
+      "ciesin:source": "Harvard Dataverse file",
+      "ciesin:asset_subtype": "Data",
+      "ciesin:source_identifier": "14052223",
+      "ciesin:asset_match_basis": "exact DOI lookup"
+    },
+    "mongolia_citysegments_v2.gpkg": {
+      "href": "https://dataverse.harvard.edu/file.xhtml?fileId=14052156",
+      "type": "application/octet-stream",
+      "title": "mongolia_citySegments_v2.gpkg",
+      "roles": [
+        "data"
+      ],
+      "file:size": 2199552,
+      "ciesin:source": "Harvard Dataverse file",
+      "ciesin:asset_subtype": "Data",
+      "ciesin:source_identifier": "14052156",
+      "ciesin:asset_match_basis": "exact DOI lookup"
+    },
+    "morocco_citysegments_v2.gpkg": {
+      "href": "https://dataverse.harvard.edu/file.xhtml?fileId=14052172",
+      "type": "application/octet-stream",
+      "title": "morocco_citySegments_v2.gpkg",
+      "roles": [
+        "data"
+      ],
+      "file:size": 26054656,
+      "ciesin:source": "Harvard Dataverse file",
+      "ciesin:asset_subtype": "Data",
+      "ciesin:source_identifier": "14052172",
+      "ciesin:asset_match_basis": "exact DOI lookup"
+    },
+    "mozambique_citysegments_v2.gpkg": {
+      "href": "https://dataverse.harvard.edu/file.xhtml?fileId=14052178",
+      "type": "application/octet-stream",
+      "title": "mozambique_citySegments_v2.gpkg",
+      "roles": [
+        "data"
+      ],
+      "file:size": 11157504,
+      "ciesin:source": "Harvard Dataverse file",
+      "ciesin:asset_subtype": "Data",
+      "ciesin:source_identifier": "14052178",
+      "ciesin:asset_match_basis": "exact DOI lookup"
+    },
+    "myanmar_citysegments_v2.gpkg": {
+      "href": "https://dataverse.harvard.edu/file.xhtml?fileId=14052170",
+      "type": "application/octet-stream",
+      "title": "myanmar_citySegments_v2.gpkg",
+      "roles": [
+        "data"
+      ],
+      "file:size": 22142976,
+      "ciesin:source": "Harvard Dataverse file",
+      "ciesin:asset_subtype": "Data",
+      "ciesin:source_identifier": "14052170",
+      "ciesin:asset_match_basis": "exact DOI lookup"
+    },
+    "namibia_citysegments_v2.gpkg": {
+      "href": "https://dataverse.harvard.edu/file.xhtml?fileId=14052200",
+      "type": "application/octet-stream",
+      "title": "namibia_citySegments_v2.gpkg",
+      "roles": [
+        "data"
+      ],
+      "file:size": 954368,
+      "ciesin:source": "Harvard Dataverse file",
+      "ciesin:asset_subtype": "Data",
+      "ciesin:source_identifier": "14052200",
+      "ciesin:asset_match_basis": "exact DOI lookup"
+    },
+    "nepal_citysegments_v2.gpkg": {
+      "href": "https://dataverse.harvard.edu/file.xhtml?fileId=14052167",
+      "type": "application/octet-stream",
+      "title": "nepal_citySegments_v2.gpkg",
+      "roles": [
+        "data"
+      ],
+      "file:size": 8589312,
+      "ciesin:source": "Harvard Dataverse file",
+      "ciesin:asset_subtype": "Data",
+      "ciesin:source_identifier": "14052167",
+      "ciesin:asset_match_basis": "exact DOI lookup"
+    },
+    "nicaragua_citysegments_v2.gpkg": {
+      "href": "https://dataverse.harvard.edu/file.xhtml?fileId=14052238",
+      "type": "application/octet-stream",
+      "title": "nicaragua_citySegments_v2.gpkg",
+      "roles": [
+        "data"
+      ],
+      "file:size": 3964928,
+      "ciesin:source": "Harvard Dataverse file",
+      "ciesin:asset_subtype": "Data",
+      "ciesin:source_identifier": "14052238",
+      "ciesin:asset_match_basis": "exact DOI lookup"
+    },
+    "niger_citysegments_v2.gpkg": {
+      "href": "https://dataverse.harvard.edu/file.xhtml?fileId=14052171",
+      "type": "application/octet-stream",
+      "title": "niger_citySegments_v2.gpkg",
+      "roles": [
+        "data"
+      ],
+      "file:size": 5427200,
+      "ciesin:source": "Harvard Dataverse file",
+      "ciesin:asset_subtype": "Data",
+      "ciesin:source_identifier": "14052171",
+      "ciesin:asset_match_basis": "exact DOI lookup"
+    },
+    "nigeria_citysegments_v2.gpkg": {
+      "href": "https://dataverse.harvard.edu/file.xhtml?fileId=14052160",
+      "type": "application/octet-stream",
+      "title": "nigeria_citySegments_v2.gpkg",
+      "roles": [
+        "data"
+      ],
+      "file:size": 127336448,
+      "ciesin:source": "Harvard Dataverse file",
+      "ciesin:asset_subtype": "Data",
+      "ciesin:source_identifier": "14052160",
+      "ciesin:asset_match_basis": "exact DOI lookup"
+    },
+    "north_korea_citysegments_v2.gpkg": {
+      "href": "https://dataverse.harvard.edu/file.xhtml?fileId=14052154",
+      "type": "application/octet-stream",
+      "title": "north_korea_citySegments_v2.gpkg",
+      "roles": [
+        "data"
+      ],
+      "file:size": 8900608,
+      "ciesin:source": "Harvard Dataverse file",
+      "ciesin:asset_subtype": "Data",
+      "ciesin:source_identifier": "14052154",
+      "ciesin:asset_match_basis": "exact DOI lookup"
+    },
+    "pakistan_citysegments_v2.gpkg": {
+      "href": "https://dataverse.harvard.edu/file.xhtml?fileId=14052236",
+      "type": "application/octet-stream",
+      "title": "pakistan_citySegments_v2.gpkg",
+      "roles": [
+        "data"
+      ],
+      "file:size": 74821632,
+      "ciesin:source": "Harvard Dataverse file",
+      "ciesin:asset_subtype": "Data",
+      "ciesin:source_identifier": "14052236",
+      "ciesin:asset_match_basis": "exact DOI lookup"
+    },
+    "palestina_citysegments_v2.gpkg": {
+      "href": "https://dataverse.harvard.edu/file.xhtml?fileId=14052158",
+      "type": "application/octet-stream",
+      "title": "palestina_citySegments_v2.gpkg",
+      "roles": [
+        "data"
+      ],
+      "file:size": 7016448,
+      "ciesin:source": "Harvard Dataverse file",
+      "ciesin:asset_subtype": "Data",
+      "ciesin:source_identifier": "14052158",
+      "ciesin:asset_match_basis": "exact DOI lookup"
+    },
+    "panama_citysegments_v2.gpkg": {
+      "href": "https://dataverse.harvard.edu/file.xhtml?fileId=14052248",
+      "type": "application/octet-stream",
+      "title": "panama_citySegments_v2.gpkg",
+      "roles": [
+        "data"
+      ],
+      "file:size": 4009984,
+      "ciesin:source": "Harvard Dataverse file",
+      "ciesin:asset_subtype": "Data",
+      "ciesin:source_identifier": "14052248",
+      "ciesin:asset_match_basis": "exact DOI lookup"
+    },
+    "papua_new_guinea_citysegments_v2.gpkg": {
+      "href": "https://dataverse.harvard.edu/file.xhtml?fileId=14052219",
+      "type": "application/octet-stream",
+      "title": "papua_new_guinea_citySegments_v2.gpkg",
+      "roles": [
+        "data"
+      ],
+      "file:size": 397312,
+      "ciesin:source": "Harvard Dataverse file",
+      "ciesin:asset_subtype": "Data",
+      "ciesin:source_identifier": "14052219",
+      "ciesin:asset_match_basis": "exact DOI lookup"
+    },
+    "paraguay_citysegments_v2.gpkg": {
+      "href": "https://dataverse.harvard.edu/file.xhtml?fileId=14052209",
+      "type": "application/octet-stream",
+      "title": "paraguay_citySegments_v2.gpkg",
+      "roles": [
+        "data"
+      ],
+      "file:size": 6045696,
+      "ciesin:source": "Harvard Dataverse file",
+      "ciesin:asset_subtype": "Data",
+      "ciesin:source_identifier": "14052209",
+      "ciesin:asset_match_basis": "exact DOI lookup"
+    },
+    "peru_citysegments_v2.gpkg": {
+      "href": "https://dataverse.harvard.edu/file.xhtml?fileId=14052142",
+      "type": "application/octet-stream",
+      "title": "peru_citySegments_v2.gpkg",
+      "roles": [
+        "data"
+      ],
+      "file:size": 24182784,
+      "ciesin:source": "Harvard Dataverse file",
+      "ciesin:asset_subtype": "Data",
+      "ciesin:source_identifier": "14052142",
+      "ciesin:asset_match_basis": "exact DOI lookup"
+    },
+    "philippines_citysegments_v2.gpkg": {
+      "href": "https://dataverse.harvard.edu/file.xhtml?fileId=14052243",
+      "type": "application/octet-stream",
+      "title": "philippines_citySegments_v2.gpkg",
+      "roles": [
+        "data"
+      ],
+      "file:size": 75300864,
+      "ciesin:source": "Harvard Dataverse file",
+      "ciesin:asset_subtype": "Data",
+      "ciesin:source_identifier": "14052243",
+      "ciesin:asset_match_basis": "exact DOI lookup"
+    },
+    "republic_of_congo_citysegments_v2.gpkg": {
+      "href": "https://dataverse.harvard.edu/file.xhtml?fileId=14052226",
+      "type": "application/octet-stream",
+      "title": "republic_of_congo_citySegments_v2.gpkg",
+      "roles": [
+        "data"
+      ],
+      "file:size": 4714496,
+      "ciesin:source": "Harvard Dataverse file",
+      "ciesin:asset_subtype": "Data",
+      "ciesin:source_identifier": "14052226",
+      "ciesin:asset_match_basis": "exact DOI lookup"
+    },
+    "rwanda_citysegments_v2.gpkg": {
+      "href": "https://dataverse.harvard.edu/file.xhtml?fileId=14052202",
+      "type": "application/octet-stream",
+      "title": "rwanda_citySegments_v2.gpkg",
+      "roles": [
+        "data"
+      ],
+      "file:size": 3575808,
+      "ciesin:source": "Harvard Dataverse file",
+      "ciesin:asset_subtype": "Data",
+      "ciesin:source_identifier": "14052202",
+      "ciesin:asset_match_basis": "exact DOI lookup"
+    },
+    "senegal_citysegments_v2.gpkg": {
+      "href": "https://dataverse.harvard.edu/file.xhtml?fileId=14052187",
+      "type": "application/octet-stream",
+      "title": "senegal_citySegments_v2.gpkg",
+      "roles": [
+        "data"
+      ],
+      "file:size": 11829248,
+      "ciesin:source": "Harvard Dataverse file",
+      "ciesin:asset_subtype": "Data",
+      "ciesin:source_identifier": "14052187",
+      "ciesin:asset_match_basis": "exact DOI lookup"
+    },
+    "sierra_leone_citysegments_v2.gpkg": {
+      "href": "https://dataverse.harvard.edu/file.xhtml?fileId=14052205",
+      "type": "application/octet-stream",
+      "title": "sierra_leone_citySegments_v2.gpkg",
+      "roles": [
+        "data"
+      ],
+      "file:size": 2998272,
+      "ciesin:source": "Harvard Dataverse file",
+      "ciesin:asset_subtype": "Data",
+      "ciesin:source_identifier": "14052205",
+      "ciesin:asset_match_basis": "exact DOI lookup"
+    },
+    "solomon_islands_citysegments_v2.gpkg": {
+      "href": "https://dataverse.harvard.edu/file.xhtml?fileId=14052145",
+      "type": "application/octet-stream",
+      "title": "solomon_islands_citySegments_v2.gpkg",
+      "roles": [
+        "data"
+      ],
+      "file:size": 258048,
+      "ciesin:source": "Harvard Dataverse file",
+      "ciesin:asset_subtype": "Data",
+      "ciesin:source_identifier": "14052145",
+      "ciesin:asset_match_basis": "exact DOI lookup"
+    },
+    "somalia_citysegments_v2.gpkg": {
+      "href": "https://dataverse.harvard.edu/file.xhtml?fileId=14052168",
+      "type": "application/octet-stream",
+      "title": "somalia_citySegments_v2.gpkg",
+      "roles": [
+        "data"
+      ],
+      "file:size": 8581120,
+      "ciesin:source": "Harvard Dataverse file",
+      "ciesin:asset_subtype": "Data",
+      "ciesin:source_identifier": "14052168",
+      "ciesin:asset_match_basis": "exact DOI lookup"
+    },
+    "south_africa_citysegments_v2.gpkg": {
+      "href": "https://dataverse.harvard.edu/file.xhtml?fileId=14052169",
+      "type": "application/octet-stream",
+      "title": "south_africa_citySegments_v2.gpkg",
+      "roles": [
+        "data"
+      ],
+      "file:size": 62504960,
+      "ciesin:source": "Harvard Dataverse file",
+      "ciesin:asset_subtype": "Data",
+      "ciesin:source_identifier": "14052169",
+      "ciesin:asset_match_basis": "exact DOI lookup"
+    },
+    "south_sudan_citysegments_v2.gpkg": {
+      "href": "https://dataverse.harvard.edu/file.xhtml?fileId=14052244",
+      "type": "application/octet-stream",
+      "title": "south_sudan_citySegments_v2.gpkg",
+      "roles": [
+        "data"
+      ],
+      "file:size": 1835008,
+      "ciesin:source": "Harvard Dataverse file",
+      "ciesin:asset_subtype": "Data",
+      "ciesin:source_identifier": "14052244",
+      "ciesin:asset_match_basis": "exact DOI lookup"
+    },
+    "sri_lanka_citysegments_v2.gpkg": {
+      "href": "https://dataverse.harvard.edu/file.xhtml?fileId=14052203",
+      "type": "application/octet-stream",
+      "title": "sri_lanka_citySegments_v2.gpkg",
+      "roles": [
+        "data"
+      ],
+      "file:size": 19427328,
+      "ciesin:source": "Harvard Dataverse file",
+      "ciesin:asset_subtype": "Data",
+      "ciesin:source_identifier": "14052203",
+      "ciesin:asset_match_basis": "exact DOI lookup"
+    },
+    "sudan_citysegments_v2.gpkg": {
+      "href": "https://dataverse.harvard.edu/file.xhtml?fileId=14052153",
+      "type": "application/octet-stream",
+      "title": "sudan_citySegments_v2.gpkg",
+      "roles": [
+        "data"
+      ],
+      "file:size": 24346624,
+      "ciesin:source": "Harvard Dataverse file",
+      "ciesin:asset_subtype": "Data",
+      "ciesin:source_identifier": "14052153",
+      "ciesin:asset_match_basis": "exact DOI lookup"
+    },
+    "suriname_citysegments_v2.gpkg": {
+      "href": "https://dataverse.harvard.edu/file.xhtml?fileId=14052235",
+      "type": "application/octet-stream",
+      "title": "suriname_citySegments_v2.gpkg",
+      "roles": [
+        "data"
+      ],
+      "file:size": 933888,
+      "ciesin:source": "Harvard Dataverse file",
+      "ciesin:asset_subtype": "Data",
+      "ciesin:source_identifier": "14052235",
+      "ciesin:asset_match_basis": "exact DOI lookup"
+    },
+    "swaziland_citysegments_v2.gpkg": {
+      "href": "https://dataverse.harvard.edu/file.xhtml?fileId=14052210",
+      "type": "application/octet-stream",
+      "title": "swaziland_citySegments_v2.gpkg",
+      "roles": [
+        "data"
+      ],
+      "file:size": 274432,
+      "ciesin:source": "Harvard Dataverse file",
+      "ciesin:asset_subtype": "Data",
+      "ciesin:source_identifier": "14052210",
+      "ciesin:asset_match_basis": "exact DOI lookup"
+    },
+    "syria_citysegments_v2.gpkg": {
+      "href": "https://dataverse.harvard.edu/file.xhtml?fileId=14052182",
+      "type": "application/octet-stream",
+      "title": "syria_citySegments_v2.gpkg",
+      "roles": [
+        "data"
+      ],
+      "file:size": 13053952,
+      "ciesin:source": "Harvard Dataverse file",
+      "ciesin:asset_subtype": "Data",
+      "ciesin:source_identifier": "14052182",
+      "ciesin:asset_match_basis": "exact DOI lookup"
+    },
+    "tajikistan_citysegments_v2.gpkg": {
+      "href": "https://dataverse.harvard.edu/file.xhtml?fileId=14052188",
+      "type": "application/octet-stream",
+      "title": "tajikistan_citySegments_v2.gpkg",
+      "roles": [
+        "data"
+      ],
+      "file:size": 3698688,
+      "ciesin:source": "Harvard Dataverse file",
+      "ciesin:asset_subtype": "Data",
+      "ciesin:source_identifier": "14052188",
+      "ciesin:asset_match_basis": "exact DOI lookup"
+    },
+    "tanzania_citysegments_v2.gpkg": {
+      "href": "https://dataverse.harvard.edu/file.xhtml?fileId=14052237",
+      "type": "application/octet-stream",
+      "title": "tanzania_citySegments_v2.gpkg",
+      "roles": [
+        "data"
+      ],
+      "file:size": 23977984,
+      "ciesin:source": "Harvard Dataverse file",
+      "ciesin:asset_subtype": "Data",
+      "ciesin:source_identifier": "14052237",
+      "ciesin:asset_match_basis": "exact DOI lookup"
+    },
+    "thailand_citysegments_v2.gpkg": {
+      "href": "https://dataverse.harvard.edu/file.xhtml?fileId=14052174",
+      "type": "application/octet-stream",
+      "title": "thailand_citySegments_v2.gpkg",
+      "roles": [
+        "data"
+      ],
+      "file:size": 43343872,
+      "ciesin:source": "Harvard Dataverse file",
+      "ciesin:asset_subtype": "Data",
+      "ciesin:source_identifier": "14052174",
+      "ciesin:asset_match_basis": "exact DOI lookup"
+    },
+    "timor_leste_citysegments_v2.gpkg": {
+      "href": "https://dataverse.harvard.edu/file.xhtml?fileId=14052191",
+      "type": "application/octet-stream",
+      "title": "timor_leste_citySegments_v2.gpkg",
+      "roles": [
+        "data"
+      ],
+      "file:size": 520192,
+      "ciesin:source": "Harvard Dataverse file",
+      "ciesin:asset_subtype": "Data",
+      "ciesin:source_identifier": "14052191",
+      "ciesin:asset_match_basis": "exact DOI lookup"
+    },
+    "togo_citysegments_v2.gpkg": {
+      "href": "https://dataverse.harvard.edu/file.xhtml?fileId=14052147",
+      "type": "application/octet-stream",
+      "title": "togo_citySegments_v2.gpkg",
+      "roles": [
+        "data"
+      ],
+      "file:size": 5160960,
+      "ciesin:source": "Harvard Dataverse file",
+      "ciesin:asset_subtype": "Data",
+      "ciesin:source_identifier": "14052147",
+      "ciesin:asset_match_basis": "exact DOI lookup"
+    },
+    "tunisia_citysegments_v2.gpkg": {
+      "href": "https://dataverse.harvard.edu/file.xhtml?fileId=14052177",
+      "type": "application/octet-stream",
+      "title": "tunisia_citySegments_v2.gpkg",
+      "roles": [
+        "data"
+      ],
+      "file:size": 11952128,
+      "ciesin:source": "Harvard Dataverse file",
+      "ciesin:asset_subtype": "Data",
+      "ciesin:source_identifier": "14052177",
+      "ciesin:asset_match_basis": "exact DOI lookup"
+    },
+    "turkmenistan_citysegments_v2.gpkg": {
+      "href": "https://dataverse.harvard.edu/file.xhtml?fileId=14052185",
+      "type": "application/octet-stream",
+      "title": "turkmenistan_citySegments_v2.gpkg",
+      "roles": [
+        "data"
+      ],
+      "file:size": 2379776,
+      "ciesin:source": "Harvard Dataverse file",
+      "ciesin:asset_subtype": "Data",
+      "ciesin:source_identifier": "14052185",
+      "ciesin:asset_match_basis": "exact DOI lookup"
+    },
+    "uganda_citysegments_v2.gpkg": {
+      "href": "https://dataverse.harvard.edu/file.xhtml?fileId=14052247",
+      "type": "application/octet-stream",
+      "title": "uganda_citySegments_v2.gpkg",
+      "roles": [
+        "data"
+      ],
+      "file:size": 11931648,
+      "ciesin:source": "Harvard Dataverse file",
+      "ciesin:asset_subtype": "Data",
+      "ciesin:source_identifier": "14052247",
+      "ciesin:asset_match_basis": "exact DOI lookup"
+    },
+    "uzbekistan_citysegments_v2.gpkg": {
+      "href": "https://dataverse.harvard.edu/file.xhtml?fileId=14052146",
+      "type": "application/octet-stream",
+      "title": "uzbekistan_citySegments_v2.gpkg",
+      "roles": [
+        "data"
+      ],
+      "file:size": 16900096,
+      "ciesin:source": "Harvard Dataverse file",
+      "ciesin:asset_subtype": "Data",
+      "ciesin:source_identifier": "14052146",
+      "ciesin:asset_match_basis": "exact DOI lookup"
+    },
+    "venezuela_citysegments_v2.gpkg": {
+      "href": "https://dataverse.harvard.edu/file.xhtml?fileId=14052220",
+      "type": "application/octet-stream",
+      "title": "venezuela_citySegments_v2.gpkg",
+      "roles": [
+        "data"
+      ],
+      "file:size": 28151808,
+      "ciesin:source": "Harvard Dataverse file",
+      "ciesin:asset_subtype": "Data",
+      "ciesin:source_identifier": "14052220",
+      "ciesin:asset_match_basis": "exact DOI lookup"
+    },
+    "vietnam_citysegments_v2.gpkg": {
+      "href": "https://dataverse.harvard.edu/file.xhtml?fileId=14052155",
+      "type": "application/octet-stream",
+      "title": "vietnam_citySegments_v2.gpkg",
+      "roles": [
+        "data"
+      ],
+      "file:size": 77103104,
+      "ciesin:source": "Harvard Dataverse file",
+      "ciesin:asset_subtype": "Data",
+      "ciesin:source_identifier": "14052155",
+      "ciesin:asset_match_basis": "exact DOI lookup"
+    },
+    "western_sahara_citysegments_v2.gpkg": {
+      "href": "https://dataverse.harvard.edu/file.xhtml?fileId=14052228",
+      "type": "application/octet-stream",
+      "title": "western_sahara_citySegments_v2.gpkg",
+      "roles": [
+        "data"
+      ],
+      "file:size": 376832,
+      "ciesin:source": "Harvard Dataverse file",
+      "ciesin:asset_subtype": "Data",
+      "ciesin:source_identifier": "14052228",
+      "ciesin:asset_match_basis": "exact DOI lookup"
+    },
+    "yemen_citysegments_v2.gpkg": {
+      "href": "https://dataverse.harvard.edu/file.xhtml?fileId=14052224",
+      "type": "application/octet-stream",
+      "title": "yemen_citySegments_v2.gpkg",
+      "roles": [
+        "data"
+      ],
+      "file:size": 6606848,
+      "ciesin:source": "Harvard Dataverse file",
+      "ciesin:asset_subtype": "Data",
+      "ciesin:source_identifier": "14052224",
+      "ciesin:asset_match_basis": "exact DOI lookup"
+    },
+    "zambia_citysegments_v2.gpkg": {
+      "href": "https://dataverse.harvard.edu/file.xhtml?fileId=14052239",
+      "type": "application/octet-stream",
+      "title": "zambia_citySegments_v2.gpkg",
+      "roles": [
+        "data"
+      ],
+      "file:size": 11800576,
+      "ciesin:source": "Harvard Dataverse file",
+      "ciesin:asset_subtype": "Data",
+      "ciesin:source_identifier": "14052239",
+      "ciesin:asset_match_basis": "exact DOI lookup"
+    },
+    "zimbabwe_citysegments_v2.gpkg": {
+      "href": "https://dataverse.harvard.edu/file.xhtml?fileId=14052184",
+      "type": "application/octet-stream",
+      "title": "zimbabwe_citySegments_v2.gpkg",
+      "roles": [
+        "data"
+      ],
+      "file:size": 5730304,
+      "ciesin:source": "Harvard Dataverse file",
+      "ciesin:asset_subtype": "Data",
+      "ciesin:source_identifier": "14052184",
+      "ciesin:asset_match_basis": "exact DOI lookup"
+    }
+  }
+}

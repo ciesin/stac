@@ -27,7 +27,7 @@ Takes the Items workbook, discovers new items, and generates a workbook of poten
 
  
 Once the Items and Assets workbook are approved, a third script develops the final STAC (folders and json files):
-build_stac_from_ciesin_workbooks.py
+- build_stac_from_ciesin_workbooks.py
 
 
 #### Main automations

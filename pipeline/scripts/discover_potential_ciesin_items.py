@@ -9,6 +9,7 @@ from __future__ import annotations
 import argparse
 import difflib
 import json
+import os
 import re
 import sys
 import time
@@ -32,6 +33,7 @@ except ImportError as exc:
 ORG_TERMS = ("ciesin", "sedac", "center for integrated earth system information")
 NASA = "https://cmr.earthdata.nasa.gov/search"
 HARVARD = "https://dataverse.harvard.edu"
+HARVARD_DATAVERSES = ("CIESIN", "SEDAC", "epi_yale",)
 # COLUMBIA_OAI = "https://academiccommons.columbia.edu/catalog/oai"
 # COLUMBIA_SEARCH = "https://academiccommons.columbia.edu/search.json"
 
@@ -239,39 +241,167 @@ def extract_dois(*values: Any) -> set[str]:
     return out
 
 
-def get_json(url: str, attempts: int = 3) -> Any:
-    request = urllib.request.Request(url, headers={**HEADERS, "Accept": "application/json"})
+class ExternalRedirectError(RuntimeError):
+    """Raised when a repository API request redirects to another website."""
+
+
+class DataverseRecordAccessError(RuntimeError):
+    """Raised when a Dataverse record is not accessible to this client."""
+
+
+def get_json(url: str, attempts: int = 3, reject_external_redirect: bool = False) -> Any:
+    headers = {**HEADERS, "Accept": "application/json"}
+    # Public Dataverse search usually needs no token. A token can help with
+    # authenticated/private records or installations that require API auth.
+    token = os.environ.get("HARVARD_DATAVERSE_API_KEY", "").strip()
+    if token and urllib.parse.urlsplit(url).hostname == "dataverse.harvard.edu":
+        headers["X-Dataverse-key"] = token
+
     last_error: Exception | None = None
     for attempt in range(attempts):
+        request = urllib.request.Request(url, headers=headers)
         try:
             with urllib.request.urlopen(request, timeout=45) as response:
+                final_url = response.geturl()
+                source_host = urllib.parse.urlsplit(url).hostname
+                final_host = urllib.parse.urlsplit(final_url).hostname
+                if reject_external_redirect and final_host != source_host:
+                    raise ExternalRedirectError(
+                        f"API endpoint redirected from {source_host} to {final_host} ({final_url})"
+                    )
                 return json.loads(response.read().decode("utf-8", errors="replace"))
+        except urllib.error.HTTPError as exc:
+            error_body = exc.read().decode("utf-8", errors="replace")
+            if exc.code == 403 and attempt + 1 < attempts:
+                retry_after = exc.headers.get("Retry-After", "")
+                try:
+                    delay = min(60, max(1, int(retry_after))) if retry_after else min(30, 2 ** (attempt + 1))
+                except ValueError:
+                    delay = min(30, 2 ** (attempt + 1))
+                print(
+                    f"Harvard Dataverse returned HTTP 403 for {url}; "
+                    f"retrying in {delay} seconds ({attempt + 2}/{attempts})."
+                )
+                time.sleep(delay)
+                continue
+
+            if exc.code in (401, 403):
+                advice = (
+                    " If needed, create a Dataverse API token in your Harvard Dataverse account, "
+                    "then set HARVARD_DATAVERSE_API_KEY in the environment and rerun."
+                    if not token else
+                    " The configured token was sent; verify that it is valid and has access to this record."
+                )
+                raise DataverseRecordAccessError(
+                    f"Harvard Dataverse returned HTTP {exc.code} for {url}. "
+                    "Published search and metadata are normally public; a 403 may indicate "
+                    "a restricted record, server-side block, or rate/access policy." + advice +
+                    (f" Response: {error_body[:500]}" if error_body else "")
+                ) from exc
+            last_error = RuntimeError(f"HTTP {exc.code}: {error_body}")
+            # Retry only transient rate-limit/server errors, honoring Retry-After.
+            if exc.code not in (429, 500, 502, 503, 504) or attempt + 1 >= attempts:
+                raise last_error from exc
+            retry_after = exc.headers.get("Retry-After", "")
+            try:
+                delay = min(60, max(1, int(retry_after))) if retry_after else attempt + 1
+            except ValueError:
+                delay = attempt + 1
+            time.sleep(delay)
         except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as exc:
             last_error = exc
             if attempt + 1 < attempts:
                 time.sleep(attempt + 1)
     raise RuntimeError(f"Request failed after {attempts} attempts: {last_error}")
 
+def read_input(
+    path: Path,
+    sheet_name: str | None,
+) -> tuple[list[dict[str, str]], list[dict[str, str]], str]:
 
-def read_input(path: Path, sheet_name: str | None) -> tuple[list[dict[str, str]], str]:
     wb = load_workbook(path, read_only=True, data_only=True)
-    ws = wb[sheet_name] if sheet_name else wb.active
-    iterator = ws.iter_rows(values_only=True)
-    headers = [str(v or "").strip() for v in next(iterator, ())]
-    missing = [name for name in REQUIRED if name not in headers]
-    if missing:
-        title = ws.title
+
+    main_sheet = sheet_name or "ITEMS"
+
+    if main_sheet not in wb.sheetnames:
         wb.close()
-        raise ValueError(f"Worksheet {title!r} is missing required columns: {', '.join(missing)}")
-    rows = []
-    for values in iterator:
-        row = {h: str(values[i] or "").strip() if i < len(values) else ""
-               for i, h in enumerate(headers) if h}
-        if any(row.get(name) for name in REQUIRED):
-            rows.append(row)
-    title = ws.title
+        raise ValueError(
+            f"Main worksheet {main_sheet!r} not found. "
+            f"Available worksheets: {', '.join(wb.sheetnames)}"
+        )
+
+    def read_sheet(ws, required=False):
+        iterator = ws.iter_rows(values_only=True)
+
+        headers = [
+            str(v or "").strip()
+            for v in next(iterator, ())
+        ]
+
+        missing = [
+            name for name in REQUIRED
+            if name not in headers
+        ]
+
+        if required and missing:
+            raise ValueError(
+                f"Worksheet {ws.title!r} is missing required "
+                f"columns: {', '.join(missing)}"
+            )
+
+        rows = []
+
+        for values in iterator:
+            row = {
+                h: str(values[i] or "").strip()
+                if i < len(values) else ""
+                for i, h in enumerate(headers)
+                if h
+            }
+
+            if any(
+                row.get(name)
+                for name in (
+                    "item_title",
+                    "stac_nasa_doi",
+                    "stac_harvard_doi",
+                    "columbia_ac_doi",
+                )
+            ):
+                rows.append(row)
+
+        return rows
+
+    main_rows = read_sheet(wb[main_sheet], required=True)
+
+    lookup_rows = list(main_rows)
+
+    additional_sheets = [
+        "ITEMS REMOVED",
+        "PAPERS AND REPORTS",
+    ]
+
+    for name in additional_sheets:
+
+        if name not in wb.sheetnames:
+            print(
+                f"Warning: Supplemental worksheet "
+                f"{name!r} not found."
+            )
+            continue
+
+        supplemental_rows = read_sheet(wb[name])
+
+        lookup_rows.extend(supplemental_rows)
+
+        print(
+            f"Loaded {len(supplemental_rows)} records "
+            f"from worksheet {name!r} for duplicate checking."
+        )
+
     wb.close()
-    return rows, title
+
+    return main_rows, lookup_rows, main_sheet
 
 
 def known_keys(rows: list[dict[str, str]]) -> tuple[set[str], set[str], list[str]]:
@@ -338,33 +468,57 @@ def dataverse_fields(dataset: dict[str, Any]) -> dict[str, Any]:
     return result
 
 
-def search_harvard(query: str, page_cap: int) -> list[dict[str, str]]:
-    found, per_page = [], 100
-    for page in range(page_cap):
-        params = urllib.parse.urlencode({"q": query, "type": "dataset", "per_page": per_page, "start": page * per_page})
-        data = get_json(f"{HARVARD}/api/search?{params}").get("data", {})
-        items = data.get("items", [])
-        for item in items:
-            if not mentions_ciesin(json.dumps(item, ensure_ascii=False)):
-                continue
-            persistent_id = str(item.get("global_id") or "").removeprefix("doi:")
-            detail = {}
-            if persistent_id:
-                detail_params = urllib.parse.urlencode({"persistentId": persistent_id})
-                detail = get_json(f"{HARVARD}/api/datasets/:persistentId?{detail_params}").get("data", {})
-            fields = dataverse_fields(detail) if detail else {}
-            if not mentions_ciesin(json.dumps(fields, ensure_ascii=False) + json.dumps(item, ensure_ascii=False)):
-                continue
-            url = str(detail.get("persistentUrl") or
-                       (f"https://doi.org/{persistent_id}" if persistent_id else item.get("url", "")))
-            found.append(hit("Harvard Dataverse", str(item.get("name") or fields.get("title") or ""),
-                persistent_id, url, str(item.get("description") or ""),
-                str(item.get("published_at") or ""), query, "Dataverse dataset"))
-        total = int(data.get("total_count", 0))
-        if not items or len(items) < per_page or (page + 1) * per_page >= total:
-            break
-    return found
 
+def search_harvard(query: str, page_cap: int) -> list[dict[str, str]]:
+    """Search dataset records only within the approved Harvard Dataverse subtrees."""
+    found: list[dict[str, str]] = []
+    seen_ids: set[str] = set()
+    per_page = 100
+
+    for alias in HARVARD_DATAVERSES:
+        for page in range(page_cap):
+            params = urllib.parse.urlencode({
+                "q": query,
+                "type": "dataset",
+                "subtree": alias,
+                "per_page": per_page,
+                "start": page * per_page,
+            })
+            data = get_json(f"{HARVARD}/api/search?{params}").get("data", {})
+            items = data.get("items", [])
+
+            for item in items:
+                persistent_id = str(item.get("global_id") or "").strip()
+                if not persistent_id:
+                    continue
+                if not persistent_id.startswith(("doi:", "hdl:")):
+                    persistent_id = f"doi:{persistent_id}"
+                if persistent_id in seen_ids:
+                    continue
+                seen_ids.add(persistent_id)
+
+                dataset_url = (
+                    f"{HARVARD}/dataset.xhtml?"
+                    f"{urllib.parse.urlencode({'persistentId': persistent_id})}"
+                )
+                found.append(hit(
+                    "Harvard Dataverse",
+                    str(item.get("name") or ""),
+                    persistent_id.removeprefix("doi:"),
+                    dataset_url,
+                    str(item.get("description") or ""),
+                    str(item.get("published_at") or ""),
+                    f"{alias}: {query}",
+                    f"Dataset in {alias} dataverse subtree",
+                ))
+
+            total = int(data.get("total_count", 0))
+            if not items or len(items) < per_page or (page + 1) * per_page >= total:
+                break
+            # Keep requests steady to reduce the chance of Harvard throttling.
+            time.sleep(0.5)
+
+    return found
 
 def local_name(tag: str) -> str:
     return tag.rsplit("}", 1)[-1]
@@ -752,8 +906,17 @@ def discover(input_path: Path, output_path: Path, sheet: str | None,
              page_cap: int, columbia_from: str, pause: float,
              last_n: int | None = None) -> dict[str, Any]:
     started = datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
-    rows, sheet_name = read_input(input_path, sheet)
-    known_dois, known_titles, title_values = known_keys(rows)
+    rows, lookup_rows, sheet_name = read_input(
+        input_path,
+        sheet,
+    )
+
+    # All three sheets count as existing records.
+    known_dois, known_titles, title_values = known_keys(
+        lookup_rows
+    )
+
+    # ITEMS remains the main source of search seeds.
     selected_rows = rows[-last_n:] if last_n else rows
     hits: list[dict[str, str]] = []
     log: list[dict[str, str]] = []
@@ -779,7 +942,7 @@ def discover(input_path: Path, output_path: Path, sheet: str | None,
     else:
         tasks = [
             ("NASA CMR", lambda: [r for q in ("CIESIN", "SEDAC") for r in search_nasa(q, page_cap)]),
-            ("Harvard Dataverse", lambda: [r for q in ("CIESIN", "SEDAC") for r in search_harvard(q, page_cap)]),
+            ("Harvard Dataverse", lambda: [r for r in search_harvard("*", page_cap)]),
             ("Columbia Academic Commons", lambda: search_columbia(page_cap, columbia_from, known_dois, known_titles)),
         ]
     for source, task in tasks:
@@ -800,10 +963,23 @@ def discover(input_path: Path, output_path: Path, sheet: str | None,
     for row in log:
         row["candidates_after_filter"] = str(source_counts.get(row["source"], 0))
     write_workbook(output_path, candidates, log, input_path, sheet_name, started)
-    return {"input_workbook": str(input_path), "input_sheet": sheet_name, "input_rows": len(rows),
-            "rows_used_as_lookup_seeds": len(selected_rows),
-            "known_doi_count": len(known_dois), "candidate_count": len(candidates),
-            "output_workbook": str(output_path), "source_log": log}
+    return {
+        "input_workbook": str(input_path),
+        "input_sheet": sheet_name,
+        "input_rows": len(rows),
+        "rows_used_as_lookup_seeds": len(selected_rows),
+        "total_existing_records_checked": len(lookup_rows),
+        "known_doi_count": len(known_dois),
+        "known_title_count": len(known_titles),
+        "duplicate_check_sheets": [
+            sheet_name,
+            "ITEMS REMOVED",
+            "PAPERS AND REPORTS",
+        ],
+        "candidate_count": len(candidates),
+        "output_workbook": str(output_path),
+        "source_log": log,
+    }
 
 
 def main() -> int:
@@ -813,10 +989,13 @@ def main() -> int:
     parser.add_argument("--output-xlsx", type=Path, help="Defaults to a timestamped file under outputs/discovery.")
     parser.add_argument("--sheet", help="Worksheet name; default is the active worksheet.")
     parser.add_argument("--max-pages-per-query", type=int, default=20)
+    parser.add_argument("--harvard-api-key", help="Optional Harvard Dataverse API token. Prefer the HARVARD_DATAVERSE_API_KEY environment variable.")
     parser.add_argument("--columbia-from", default="", help="Optional OAI-PMH lower bound YYYY-MM-DD; default harvests from the start.")
     parser.add_argument("--pause-seconds", type=float, default=0.5)
     parser.add_argument("--last-n", type=int, help="Use only the last N input rows as source lookup seeds; duplicate checks still use the full workbook.")
     args = parser.parse_args()
+    if args.harvard_api_key:
+        os.environ["HARVARD_DATAVERSE_API_KEY"] = args.harvard_api_key
     if args.max_pages_per_query < 1:
         parser.error("--max-pages-per-query must be at least 1")
     if args.last_n is not None and args.last_n < 1:
@@ -838,3 +1017,8 @@ def main() -> int:
 
 if __name__ == "__main__":
     sys.exit(main())
+
+
+
+
+
