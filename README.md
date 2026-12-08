@@ -1,4 +1,4 @@
-# CIESIN STAC and STAC Browser - Beta
+# CIESIN STAC and STAC Browser - Beta v2
 
 This repository houses all of the related files to building the CIESIN STAC. 
 
