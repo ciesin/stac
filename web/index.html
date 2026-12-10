@@ -57,108 +57,52 @@
       
         </section>
 
-        <!-- <section v-if="page === 'home' && !categoryFilter" class="category-section">
-          <div class="section-heading"><div><p class="eyebrow">Browse by subject</p><h2>Dataset categories</h2></div><span>Choose a category to see its collection overview.</span></div>
-          <div class="category-grid">
-            <button v-for="row in categoryCards" :key="row.name"  class="category-card"  type="button"  @click="openCategory(row.name)">
-              
-              <div class="category-card-header">
-                <strong class="category-title">{{ row.name }}</strong>
 
-                <span class="category-arrow">
-                  Explore category <b>↗</b>
-                </span>
-              </div>
-
-              <span class="category-summary">
-                {{ categoryDescription(row.name) }}
-              </span>
-
-              <div class="category-card-stats">
-                <div>
-                  <strong>{{ row.current.toLocaleString() }}</strong>
-                  <span>Active Datasets</span>
-                </div>
-                <div>
-                  <strong>{{ row.count.toLocaleString() }}</strong>
-                  <span>Total Datasets</span>
-                </div>
-                <div>
-                  <strong>{{ row.assets.toLocaleString() }}</strong>
-                  <span>Assets</span>
-                </div>
                 
-              </div>
-
-              
-            </button>
-
-          </div>
-        </section> -->
-
         <section
-          v-if="page === 'home' && categoryFilter"
+          v-if="page === 'home' && categoryFilters.length"
           class="category-overview"
         >
           <button
             class="back-link"
             type="button"
-            @click="categoryFilter = ''; page = 'home'"
+            @click="categoryFilters = []"
           >
             ← All categories
           </button>
 
-          <section
-            v-if="page === 'home' && categoryFilters.length"
-            class="category-overview"
-          >
-            <button
-              class="back-link"
-              type="button"
-              @click="categoryFilters = []"
-            >
-              ← Clear category selection
-            </button>
-
-            <div class="category-overview-header">
-              <div>
-                <p class="eyebrow">Selected categories</p>
-                <h2>{{ selectedCategoryLabel }}</h2>
-              </div>
-
-              <div class="category-metrics">
-                <span>
-                  <b>{{ categoryItems.length.toLocaleString() }}</b>
-                  Datasets
-                </span>
-                <span>
-                  <b>{{ categoryAssets.toLocaleString() }}</b>
-                  Assets
-                </span>
-                <span>
-                  <b>{{ categoryCurrent.toLocaleString() }}</b>
-                  Active or not specified
-                </span>
-              </div>
+          <div class="category-overview-header">
+            <div>
+              <p class="eyebrow">Selected categories</p>
+              <h2>{{ selectedCategoryLabel }}</h2>
             </div>
 
-            <p class="category-overview-description">
-              Showing datasets assigned to the selected categories.
-            </p>
-
-            <p class="topic-line" v-if="categoryTopics.length">
-              <b>Common tags:</b> {{ categoryTopics.join(' · ') }}
-            </p>
-          </section>
+            <div class="category-metrics">
+              <span>
+                <b>{{ categoryItems.length.toLocaleString() }}</b>
+                Datasets
+              </span>
+              <span>
+                <b>{{ categoryAssets.toLocaleString() }}</b>
+                Assets
+              </span>
+              <span>
+                <b>{{ categoryCurrent.toLocaleString() }}</b>
+                Active or not specified
+              </span>
+            </div>
+          </div>
 
           <p class="category-overview-description">
-            {{ categoryDescription(categoryFilter) }}
+            Showing datasets assigned to the selected categories.
           </p>
 
           <p class="topic-line" v-if="categoryTopics.length">
-            <b>Common tags:</b> {{ categoryTopics.join(' · ') }}
+            <b>Common tags:</b>
+            {{ categoryTopics.join(' · ') }}
           </p>
         </section>
+
  
         <section class="search-panel" aria-label="Dataset search">
           <div class="search-heading">

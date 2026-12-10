@@ -1,7 +1,11 @@
 import { createApp, nextTick, markRaw } from "vue";
+import Fuse from "fuse.js";
 import * as maplibregl from "maplibre-gl";
+import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
 import "maplibre-gl/dist/maplibre-gl.css";
 import "./style.css";
+
+maplibregl.setWorkerUrl(workerUrl);
 
 createApp({
   data() {
@@ -10,7 +14,7 @@ createApp({
       query: "", searchField: "all", categoryFilters: [], versionFilters: [],
       resourceTypeFilters: [], publisherFilters: [], providerFilters: [], placeFilters: [], sortBy: "date", resultPage: 1, resultPageSize: 24,
       assetQuery: "", assetSubtype: "", assetSource: "", assetRole: "", assetPage: 1, assetPageSize: 10,
-      loading: true, loadError: "", mapInstance: null, mapReady: false, mapLoadPromise: null, toastMessage: "", toastTimeout: null,
+      loading: true, loadError: "", mapInstance: null, mapReady: false, mapStyleReady: false, mapLoadPromise: null, toastMessage: "", toastTimeout: null,
       dateRangeFilter: { start: null, end: null }
     };
   },
@@ -74,12 +78,13 @@ createApp({
     },
 
     
+    
     filteredItems() {
-      const needle = this.query.trim().toLocaleLowerCase();
+      const needle = this.query.trim();
 
       const fields = {
         title: ["title"],
-        doi: ["dois"],
+        doi: ["dois", "doi"],
         tags: ["keywords", "tags"],
         description: ["description"],
         authors: ["authors"],
@@ -91,120 +96,143 @@ createApp({
         version: ["version"],
       };
 
-      let rows = this.items.filter((item) => {
-        // Search
-        const selectedFields = this.searchField === "all"
-          ? Object.keys(fields)
-          : [this.searchField];
+      // Select searchable fields
+      const selectedFields = this.searchField === "all"
+        ? Object.keys(fields)
+        : [this.searchField];
 
-        const haystack = selectedFields
-          .flatMap(field => fields[field] || [])
-          .map(key => this.valueText(item[key]))
-          .join(" ")
-          .toLocaleLowerCase();
+      // Build weighted Fuse.js search keys
+      const searchKeys = selectedFields.flatMap(field =>
+        (fields[field] || []).map(key => ({
+          name: key,
+          weight: field === "title" ? 3 : 1
+        }))
+      );
 
-        const matchesSearch = !needle || haystack.includes(needle);
+      // Fuzzy search
+      let results = this.items;
 
-        // Publisher
-        const matchesPublisher =
-          !this.publisherFilters.length ||
-          this.publisherFilters.some(value =>
-            (item.publishers || []).includes(value)
-          );
+      if (needle) {
+        const fuse = new Fuse(this.items, {
+          keys: searchKeys,
+          threshold: 0.45,
+          distance: 200,
+          ignoreLocation: true,
+          minMatchCharLength: 2,
+          includeScore: true,
+          shouldSort: true,
+          useExtendedSearch: false
+        });
 
-        // Provider
-        const matchesProvider =
-          !this.providerFilters.length ||
-          this.providerFilters.some(value =>
-            (item.providers || []).includes(value)
-          );
-
-        // Geographic coverage
-        const matchesPlace =
-          !this.placeFilters.length ||
-          this.placeFilters.some(value =>
-            (item.place || []).includes(value)
-          );
-
-        // Existing filters
-        const matchesCategory =
-          !this.categoryFilters.length ||
-          this.categoryFilters.includes(item.category || "Uncategorized");
-
-        const matchesVersion =
-          !this.versionFilters.length ||
-          this.versionFilters.includes(
-            String(item.version_status || "not specified").trim().toLowerCase()
-          );
-
-        const matchesResourceType =
-          !this.resourceTypeFilters.length ||
-          this.resourceTypeFilters.includes(item.resource_type);
-
-
-        const temporalStart = item.start_datetime
-          ? Number(String(item.start_datetime).slice(0, 4))
-          : null;
-
-        const temporalEnd = item.end_datetime
-          ? Number(String(item.end_datetime).slice(0, 4))
-          : null;
-
-        if (
-          this.dateRangeFilter.start &&
-          (!temporalEnd || temporalEnd < this.dateRangeFilter.start)
-        ) return false;
-
-        if (
-          this.dateRangeFilter.end &&
-          (!temporalStart || temporalStart > this.dateRangeFilter.end)
-        ) return false;
-
-
-        
-
-        return matchesSearch &&
-          matchesPublisher &&
-          matchesProvider &&
-          matchesPlace &&
-          matchesCategory &&
-          matchesVersion &&
-          matchesResourceType;
-      });
-
-      rows = [...rows];
-
-      if (this.sortBy === "assets") {
-        rows.sort((a, b) =>
-          Number(b.asset_count || 0) - Number(a.asset_count || 0) ||
-          a.title.localeCompare(b.title)
-        );
-      } else if (this.sortBy === "category") {
-        rows.sort((a, b) =>
-          a.category.localeCompare(b.category) ||
-          a.title.localeCompare(b.title)
-        );
-      } else if (this.sortBy === "date") {
-        rows.sort((a, b) =>
-          this.dateValue(b.publication_date) - this.dateValue(a.publication_date) ||
-          a.title.localeCompare(b.title)
-        );
-      } else {
-        rows.sort((a, b) => a.title.localeCompare(b.title));
+        results = fuse.search(needle).map(result => result.item);
       }
 
-      return rows;
+      // Category filters
+      if (this.categoryFilters.length) {
+        results = results.filter(item =>
+          this.categoryFilters.includes(item.category || "Uncategorized")
+        );
+      }
+
+      // Version filters
+      if (this.versionFilters.length) {
+        results = results.filter(item => {
+          const status = String(item.version_status || "unknown")
+            .trim()
+            .toLowerCase();
+
+          return this.versionFilters.some(filter =>
+            filter.toLowerCase() === status
+          );
+        });
+      }
+
+      // Resource type filters
+      if (this.resourceTypeFilters.length) {
+        results = results.filter(item =>
+          this.resourceTypeFilters.includes(item.resource_type)
+        );
+      }
+
+      // Publisher filters
+      if (this.publisherFilters.length) {
+        results = results.filter(item =>
+          this.publisherFilters.some(publisher =>
+            (item.publishers || []).includes(publisher)
+          )
+        );
+      }
+
+      // Provider filters
+      if (this.providerFilters.length) {
+        results = results.filter(item =>
+          this.providerFilters.some(provider =>
+            (item.providers || []).includes(provider)
+          )
+        );
+      }
+
+      // Place filters
+      if (this.placeFilters.length) {
+        results = results.filter(item =>
+          this.placeFilters.some(place =>
+            (item.place || []).includes(place)
+          )
+        );
+      }
+
+      // Publication date range
+      if (this.dateRangeFilter.start || this.dateRangeFilter.end) {
+        results = results.filter(item => {
+          const date = this.dateValue(item.publication_date);
+
+          if (!date) return false;
+
+          const start = this.dateRangeFilter.start
+            ? this.dateValue(this.dateRangeFilter.start)
+            : null;
+
+          const end = this.dateRangeFilter.end
+            ? this.dateValue(this.dateRangeFilter.end)
+            : null;
+
+          return (!start || date >= start) &&
+                (!end || date <= end);
+        });
+      }
+
+      // Sorting
+      if (this.sortBy === "title") {
+        results = [...results].sort((a, b) =>
+          (a.title || "").localeCompare(b.title || "")
+        );
+      } else if (this.sortBy === "date") {
+        results = [...results].sort((a, b) =>
+          this.dateValue(b.publication_date) -
+          this.dateValue(a.publication_date)
+        );
+      } else if (this.sortBy === "assets") {
+        results = [...results].sort((a, b) =>
+          Number(b.asset_count || 0) -
+          Number(a.asset_count || 0)
+        );
+      }
+
+      return results;
     },
+
 
     resultPageCount() { return Math.max(1, Math.ceil(this.filteredItems.length / this.resultPageSize)); },
     pagedItems() { const start = (this.resultPage - 1) * this.resultPageSize; return this.filteredItems.slice(start, start + this.resultPageSize); },
+    
     categoryItems() {
       if (!this.categoryFilters.length) return [];
 
-      return this.items.filter((item) =>
+      return this.filteredItems.filter(item =>
         this.categoryFilters.includes(item.category || "Uncategorized")
       );
     },
+
     categoryAssets() { return this.categoryItems.reduce((sum, item) => sum + Number(item.asset_count || 0), 0); },
     categoryCurrent() {
       return this.categoryItems.filter((item) => {
@@ -248,7 +276,46 @@ createApp({
     },
     assetPageCount() { return Math.max(1, Math.ceil(this.filteredAssets.length / this.assetPageSize)); },
     pagedAssets() { const start = (this.assetPage - 1) * this.assetPageSize; return this.filteredAssets.slice(start, start + this.assetPageSize); },
-    hasBbox() { return Array.isArray(this.selectedItem?.bbox) && this.selectedItem.bbox.length === 4 && this.selectedItem.bbox.every(Number.isFinite); },
+    bboxCoordinates() {
+      const bbox = this.selectedItem?.bbox;
+
+      if (!Array.isArray(bbox)) return null;
+
+      let coordinates;
+
+      if (bbox.length === 4) {
+        coordinates = bbox;
+      } else if (bbox.length === 6) {
+        // STAC 3D bbox: west, south, minZ, east, north, maxZ
+        coordinates = [bbox[0], bbox[1], bbox[3], bbox[4]];
+      } else {
+        return null;
+      }
+
+      const values = coordinates.map(Number);
+
+      const [west, south, east, north] = values;
+
+      if (
+        !values.every(Number.isFinite) ||
+        west < -180 ||
+        west > 180 ||
+        east < -180 ||
+        east > 180 ||
+        south < -90 ||
+        north > 90 ||
+        south >= north ||
+        west >= east
+      ) {
+        return null;
+      }
+
+      return [west, south, east, north];
+    },
+
+    hasBbox() {
+      return this.bboxCoordinates !== null;
+    },
     metadataRows() {
       const p = this.selectedProps;
       const rows = [
@@ -524,7 +591,12 @@ createApp({
 
       return `This collection contains ${count.toLocaleString()} datasets assigned to “${category}” in the CIESIN inventory. Browse the records below to compare descriptions, coverage, version status, and available assets.`;
     },
-    openCategory(category) { this.categoryFilter = category; this.page = "home"; this.resultPage = 1; window.scrollTo({ top: 0, behavior: "smooth" }); },
+    openCategory(category) {
+      this.categoryFilters = [category];
+      this.page = "home";
+      this.resultPage = 1;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    },
     clearFilters() {
       this.query = '';
       this.searchField = 'all';
@@ -586,12 +658,16 @@ createApp({
         console.log("Loading STAC item:", itemUrl.href);
 
         const response = await fetch(itemUrl);
+ 
 
         if (!response.ok) {
           throw new Error(`Could not read item record (HTTP ${response.status}): ${itemUrl.href}`);
         }
 
         this.selectedItem = await response.json();
+
+        // TEMPORARY DEBUG LOGS
+        console.log("Loaded STAC item:", this.selectedItem);   
 
         // Add the dataset ID to the URL without reloading the page.
         if (updateUrl && index.id) {
@@ -603,6 +679,8 @@ createApp({
           }
         }
 
+        
+
         window.scrollTo({ top: 0, behavior: "smooth" });
       } catch (error) {
         this.loadError = error.message;
@@ -611,6 +689,8 @@ createApp({
     
 
         
+    
+    
     async updateMap() {
       await nextTick();
 
@@ -621,7 +701,7 @@ createApp({
         return;
       }
 
-      // Create the map if it doesn't exist or belongs to an old container.
+      // Create a new map if necessary.
       if (
         !this.mapInstance ||
         this.mapInstance.getContainer() !== container
@@ -631,6 +711,9 @@ createApp({
           this.mapInstance = null;
         }
 
+        this.mapStyleReady = false;
+        this.mapReady = false;
+
         console.log("Creating map for:", this.selectedItem.id);
 
         const map = markRaw(
@@ -639,7 +722,7 @@ createApp({
             style: "https://tiles.openfreemap.org/styles/liberty",
             center: [0, 0],
             zoom: 1,
-            attributionControl: true,
+            attributionControl: true
           })
         );
 
@@ -654,45 +737,50 @@ createApp({
           console.error("MapLibre error:", event.error || event);
         });
 
-        map.once("load", () => {
-          console.log("Map style loaded.");
-
+        // Wait for the style to load before adding coverage layers.
+        map.on("style.load", async () => {
           if (this.mapInstance !== map) return;
+
+          console.log("Map style.load event fired.");
+
+          this.mapStyleReady = true;
+
+          await nextTick();
 
           this.addCoverageLayers();
           this.paintCoverage();
+
           map.resize();
+
           this.mapReady = true;
         });
 
         return;
       }
 
+      // Existing map.
       const map = this.mapInstance;
 
-      if (map.isStyleLoaded()) {
-        this.addCoverageLayers();
-        this.paintCoverage();
-        map.resize();
-        this.mapReady = true;
-      } else {
-        map.once("load", () => {
-          if (this.mapInstance !== map) return;
-
-          this.addCoverageLayers();
-          this.paintCoverage();
-          map.resize();
-          this.mapReady = true;
-        });
+      if (!this.mapStyleReady) {
+        console.log("Waiting for map style.load event.");
+        return;
       }
+
+      this.addCoverageLayers();
+      this.paintCoverage();
+
+      map.resize();
+      this.mapReady = true;
     },
+
+
 
 
 
     
     addCoverageLayers() {
       const map = this.mapInstance;
-      if (!map || !map.isStyleLoaded()) return;
+      if (!map || !this.mapStyleReady) return;
 
       if (!map.getSource("coverage-box")) {
         map.addSource("coverage-box", {
@@ -731,59 +819,98 @@ createApp({
 
     
     paintCoverage() {
+      console.log("paintCoverage() called");
       const map = this.mapInstance;
-      if (!map || !map.getSource("coverage-box")) return;
-
       const item = this.selectedItem;
-      if (!item) return;
+      const bbox = this.bboxCoordinates;
 
-      // Support either a bbox array or separate coordinate fields.
-      const bbox = Array.isArray(item.bbox)
-        ? item.bbox
-        : [item.west, item.south, item.east, item.north];
+      console.log("Map exists:", !!map);
+      console.log("Style loaded:", this.mapStyleReady);
+      console.log("Selected item:", item?.id); 
 
-      if (
-        bbox.length !== 4 ||
-        !bbox.every((value) => value !== null && value !== "" && Number.isFinite(Number(value)))
-      ) {
-        map.getSource("coverage-box").setData({
-          type: "FeatureCollection",
-          features: []
-        });
+      if (!map || !this.mapStyleReady) {
+        console.warn("Coverage: Map or style is not ready.");
         return;
       }
 
-      const [west, south, east, north] = bbox.map(Number);
+      this.addCoverageLayers();
+ 
 
-      // Draw the bounding box as a rectangle.
-      const geometry = {
-        type: "Polygon",
-        coordinates: [[
-          [west, south],
-          [east, south],
-          [east, north],
-          [west, north],
-          [west, south]
-        ]]
-      };
+      const source = map.getSource("coverage-box");
+      console.log("Coverage source:", source); 
 
-      map.getSource("coverage-box").setData({
-        type: "FeatureCollection",
-        features: [{
-          type: "Feature",
-          properties: {},
-          geometry
-        }]
+      
+      console.log("Bounding box:", bbox);
+
+      if (!source) {
+        console.error("Coverage: GeoJSON source was not created.");
+        return;
+      }
+      
+
+      // Clear previous bounding box.
+      if (!item || !bbox) {
+        source.setData({
+          type: "FeatureCollection",
+          features: []
+        });
+ 
+
+        return;
+      }
+
+      const [west, south, east, north] = bbox;
+
+      console.log("Drawing bounding box:", {
+        id: item.id,
+        bbox: bbox
       });
 
+      const feature = {
+        type: "Feature",
+        properties: {
+          id: item.id
+        },
+        geometry: {
+          type: "Polygon",
+          coordinates: [[
+            [west, south],
+            [east, south],
+            [east, north],
+            [west, north],
+            [west, south]
+          ]]
+        }
+      };
+
+      console.log("Feature being added:", feature);
+
+      source.setData({
+        type: "FeatureCollection",
+        features: [feature]
+      });
+
+      // Zoom to the bounding box.
       map.fitBounds(
-        [[west, south], [east, north]],
+        [
+          [west, south],
+          [east, north]
+        ],
         {
           padding: 48,
-          maxZoom: 5,
+          maxZoom: 10,
           duration: 700
         }
       );
+
+      console.log("Coverage source:", map.getSource("coverage-box"));
+      console.log("Coverage layers:", {
+        fill: map.getLayer("coverage-fill"),
+        outline: map.getLayer("coverage-outline")
+      });
+
+      console.log("Map center after fitBounds:", map.getCenter());
+      console.log("Map zoom after fitBounds:", map.getZoom());
 
       map.resize();
     },
